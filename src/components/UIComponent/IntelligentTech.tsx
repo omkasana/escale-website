@@ -176,10 +176,10 @@ const IntelligentTech = () => {
                     href={service.link}
                     className="block group"
                   >
-                    <div className="relative bg-black/20 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 md:p-8 transition-all duration-300 hover:bg-black/30 hover:border-[#dc2626]/50 hover:shadow-lg">
+                    <div className="relative bg-black/20 backdrop-blur-sm border border-white/10 rounded-xl p-4 sm:p-6 md:p-8 transition-all duration-300 hover:bg-black/30 ">
                       
                       {/* Red top border on hover */}
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-[#dc2626] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-t-xl" />
+                      {/* <div className="absolute top-0 left-0 right-0 h-1 bg-[#ffffff] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-t-xl" /> */}
                       
                       <div className="flex items-start justify-between">
                         <div className="flex-1 pr-4 md:pr-6">
@@ -221,7 +221,7 @@ const IntelligentTech = () => {
       </div>
 
       {/* Bottom spacing for scroll effect */}
-      <div className="h-96" />
+      <div className="h-16" />
     </section>
   );
 };

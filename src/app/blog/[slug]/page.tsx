@@ -35,7 +35,7 @@ const BlogDetail = () => {
                 }}
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-white py-3 sm:py-5 md:py-7">
-                    <h1 className="text-xs sm:text-base md:text-lg lg:text-xl xl:text-2xl font-bold mb-2 sm:mb-3 leading-tight">
+                    <h1 className="text-[10px] sm:text-base md:text-lg lg:text-xl xl:text-2xl font-bold mb-2 sm:mb-3 leading-tight">
                         {blogDetailData.title}
                     </h1>
                     <div className="flex flex-wrap gap-1.5 sm:gap-2">

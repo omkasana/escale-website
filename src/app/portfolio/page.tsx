@@ -61,7 +61,15 @@ export const page = () => {
                   cursor: active === index ? "default" : "pointer",
                   transition: "all 0.3s ease",
                 }}
-                className="tab-button"
+                className="
+    border border-[#CDCDCD] rounded 
+    mr-6 px-[38px] py-3 
+    box-border 
+    text-[var(--tp-fz-h5)] leading-[128.5%] 
+    capitalize font-[var(--tp-fw-regular)] 
+    text-[var(--tp-common-black)] 
+    bg-transparent
+  "
                 onMouseOver={(e) => {
                   if (active !== index)
                     e.currentTarget.style.background = "#f1f1f1";
@@ -77,7 +85,6 @@ export const page = () => {
           </div>
         </div>
 
-        {/* Show Cards Based on Active Tab */}
         <Card data={portfolio[active]} />
       </section>
     </div>

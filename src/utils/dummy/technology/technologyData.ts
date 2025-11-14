@@ -7,7 +7,7 @@ export const technologyCategories: TechnologyCategory[] = [
     id: "mobile",
     title: "Mobile",
     technologies: [
-      { name: "iOS", icon: "" },
+      { name: "iOS", icon: "" },
       { name: "Android", icon: "" },
       { name: "React Native", icon: "" },
       { name: "Flutter", icon: "" },
@@ -251,5 +251,5 @@ export const technologyCategories: TechnologyCategory[] = [
 export const technologyBannerData: BannerContent = {
   mainTitle: "Arsenal of Technologies",
   subTitle: "We Empower Businesses With",
-  backgroundImage: "/images/technologies/technologies_banner.jpg"
+  backgroundImage: "/images/technologies/banner/technologies_banner.jpg"
 };
