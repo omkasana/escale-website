@@ -15,7 +15,6 @@ import InquiryForm from "@/components/DynamicPage/sections/InquiryForm";
 import FAQ from "@/components/DynamicPage/sections/FAQ";
 import RelatedBlogs from "@/components/DynamicPage/sections/RelatedBlogs";
 import CallToAction from "@/components/DynamicPage/sections/CallToAction";
-import Breadcrumb from "@/components/DynamicPage/sections/Breadcrumb";
 
 const LegacyModernizationPage = () => {
   const data = legacyModernizationData;
