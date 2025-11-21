@@ -1,191 +1,122 @@
-'use client';
+"use client";
 
 import { CultureCarouselData } from "@/types/career/cultureCarousel";
-import Image from 'next/image';
-import { useState, useEffect, useCallback } from 'react';
+import Image from "next/image";
+import { useState, useEffect, useCallback } from "react";
 
-interface CultureCarouselProps {
+interface Props {
   data: CultureCarouselData;
 }
 
-export default function CultureCarousel({ data }: CultureCarouselProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  if (!data || !data.images || data.images.length === 0) {
-    return null;
-  }
+export default function CultureCarousel({ data }: Props) {
+  if (!data?.images?.length) return null;
 
   const images = data.images;
-  const totalImages = images.length;
+  const total = images.length;
+  const [index, setIndex] = useState(0);
+  const [slidesPerView, setSlidesPerView] = useState(1);
 
-  const nextSlide = useCallback(() => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => (prev + 1) % totalImages);
-    setTimeout(() => setIsTransitioning(false), 300);
-  }, [totalImages, isTransitioning]);
-
-  const prevSlide = useCallback(() => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => (prev - 1 + totalImages) % totalImages);
-    setTimeout(() => setIsTransitioning(false), 300);
-  }, [totalImages, isTransitioning]);
-
+  // Update slides per view based on screen width
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+    const updateView = () => {
+      if (window.innerWidth >= 1280) setSlidesPerView(3);
+      else if (window.innerWidth >= 768) setSlidesPerView(2);
+      else setSlidesPerView(1);
+    };
+    updateView();
+    window.addEventListener("resize", updateView);
+    return () => window.removeEventListener("resize", updateView);
+  }, []);
 
-    return () => clearInterval(interval);
-  }, [nextSlide]);
+  const next = useCallback(() => {
+    setIndex((prev) => (prev + 1) % total);
+  }, [total]);
 
-  // Get visible images for desktop (current and next)
-  const getVisibleImages = () => {
-    return [
-      images[currentIndex],
-      images[(currentIndex + 1) % totalImages]
-    ];
-  };
+  const prev = useCallback(() => {
+    setIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
 
-  // Mobile swipe handlers
+  // Auto play
+  useEffect(() => {
+    const auto = setInterval(next, 4000);
+    return () => clearInterval(auto);
+  }, [next]);
+
+  // Swipe actions for mobile
   const [touchStart, setTouchStart] = useState(0);
-  const [touchEnd, setTouchEnd] = useState(0);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > 50;
-    const isRightSwipe = distance < -50;
-
-    if (isLeftSwipe) {
-      nextSlide();
-    }
-    if (isRightSwipe) {
-      prevSlide();
-    }
-
-    setTouchStart(0);
-    setTouchEnd(0);
+  const handleTouchStart = (e: React.TouchEvent) => setTouchStart(e.touches[0].clientX);
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const diff = touchStart - e.changedTouches[0].clientX;
+    if (diff > 50) next();
+    if (diff < -50) prev();
   };
 
   return (
-    <section className="bg-gray-50 py-6 md:py-8 lg:py-10">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center mb-6 md:mb-8 lg:mb-10">
-          {/* Pre-Title */}
-          <div className="inline-block mb-3 md:mb-4">
-            <p className="text-xs md:text-sm font-medium text-gray-700 pb-1 border-b-2 border-gray-400">
-              {data.preTitle}
-            </p>
-          </div>
-          
-          {/* Main Title */}
-          <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-gray-900 mb-3 md:mb-4">
-            {data.title}{' '}
-            <span className="text-cyan-400">{data.highlightedWord}</span>
+    <section className="bg-gray-50 py-10 md:py-14">
+      <div className="max-w-7xl mx-auto px-4">
+
+        {/* HEADER */}
+        <div className="text-center mb-10">
+          <p className="text-sm font-medium text-gray-700 pb-1 border-b-2 border-gray-400 inline-block mb-3">
+            {data.preTitle}
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+            {data.title} <span className="text-cyan-500">{data.highlightedWord}</span>
           </h2>
         </div>
 
-        {/* Carousel Container */}
-        <div className="relative">
-          
-          {/* Desktop/Tablet: 2 Images Side by Side */}
-          <div className="hidden md:block">
-            <div className="flex gap-4 lg:gap-6">
-              {getVisibleImages().map((image, index) => (
-                <div 
-                  key={`${image.id}-${currentIndex}-${index}`}
-                  className="relative flex-1 h-56 lg:h-72 xl:h-80 rounded-2xl overflow-hidden shadow-lg"
+        {/* SLIDER */}
+        <div
+          className="relative overflow-hidden"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div
+            className="flex transition-transform duration-700 ease-in-out"
+            style={{
+              transform: `translateX(-${(index * 100) / slidesPerView}%)`,
+              width: `${(total * 100) / slidesPerView}%`,
+            }}
+          >
+            {images.map((img, i) => {
+              const centerIndex = (index + Math.floor(slidesPerView / 2)) % total;
+              const isCenter = i === centerIndex;
+
+              return (
+                <div
+                  key={img.id}
+                  className="flex-shrink-0 p-2 md:p-3"
+                  style={{ width: `${100 / slidesPerView}%` }}
                 >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    className="object-cover"
-                  />
+                  <div
+                    className={`relative w-full h-64 sm:h-72 md:h-80 rounded-2xl overflow-hidden transition-all duration-700 ${
+                      isCenter ? "scale-110 shadow-2xl z-20" : "scale-95 opacity-80 z-10"
+                    }`}
+                  >
+                    <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                  </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
-          {/* Mobile: Single Image Slider with Smooth Sliding */}
-          <div className="md:hidden overflow-hidden rounded-2xl">
-            <div 
-              className="flex transition-transform duration-300 ease-out"
-              style={{ 
-                transform: `translateX(-${currentIndex * 100}%)`,
-                width: `${totalImages * 100}%`
-              }}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-            >
-              {images.map((image) => (
-                <div 
-                  key={image.id}
-                  className="w-full flex-shrink-0 relative h-60 sm:h-72"
-                  style={{ width: `${100 / totalImages}%` }}
-                >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Navigation */}
-          <div className="flex justify-center items-center mt-6 md:mt-8 gap-4">
-            {/* Previous Arrow */}
+          {/* ARROWS */}
+          <div className="flex justify-center gap-6 mt-8">
             <button
-              onClick={prevSlide}
-              disabled={isTransitioning}
-              className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center border border-cyan-200 hover:bg-cyan-50 transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none"
+              onClick={prev}
+              className="w-12 h-12 bg-white rounded-full shadow-lg border border-gray-300 flex items-center justify-center hover:bg-gray-100"
             >
-              <svg 
-                className="w-5 h-5 md:w-6 md:h-6 text-cyan-500" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
+              <span className="text-2xl text-gray-700">‹</span>
             </button>
-
-            {/* Next Arrow */}
             <button
-              onClick={nextSlide}
-              disabled={isTransitioning}
-              className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center border border-cyan-200 hover:bg-cyan-50 transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none"
+              onClick={next}
+              className="w-12 h-12 bg-white rounded-full shadow-lg border border-gray-300 flex items-center justify-center hover:bg-gray-100"
             >
-              <svg 
-                className="w-5 h-5 md:w-6 md:h-6 text-cyan-500" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              <span className="text-2xl text-gray-700">›</span>
             </button>
           </div>
-
         </div>
+
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { technologyCategories } from "@/utils/dummy/technology/technologyData";
 import { technologyBannerData } from "@/utils/dummy/technology/technologyData";
 import TechnologyBanner from "@/components/UIComponent/Banners/TechnologyBanner";
+import Image from "next/image";
 
 const TechnologyStackPage = () => {
   const [activeSection, setActiveSection] = useState<string>("");
@@ -75,11 +76,10 @@ const TechnologyStackPage = () => {
                   <button
                     key={category.id}
                     onClick={() => scrollToSection(category.id)}
-                    className={`w-full text-left px-2.5 py-1.5 rounded text-[11px] font-medium transition-all ${
-                      activeSection === category.id
-                        ? "bg-white text-black"
-                        : "text-white hover:bg-white/20"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded text-[11px] font-medium transition-all ${activeSection === category.id
+                      ? "bg-white text-black"
+                      : "text-white hover:bg-white/20"
+                      }`}
                   >
                     {category.title}
                   </button>
@@ -93,24 +93,46 @@ const TechnologyStackPage = () => {
             <div className="w-full">
               {technologyCategories.map((category) => (
                 <section key={category.id} id={category.id} className="mb-3 md:mb-4 scroll-mt-24">
-                  <h4 className="text-[8px] md:text-[10px] text-gray-900 mb-1.5 md:mb-2 border-b-2 border-blue-400 pb-0.5 inline-block">
+                  <h4 className="text-md  text-gray-900 mb-1.5 md:mb-2 border-b-2 border-blue-400 pb-0.5 inline-block">
                     {category.title}
                   </h4>
                   <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-1 md:gap-1.5 mt-1.5 md:mt-2">
                     {category.technologies.map((tech, index) => (
                       <div
                         key={index}
-                        className="bg-white border border-gray-200 rounded p-1 md:p-1.5 hover:shadow-md hover:border-gray-300 transition-all cursor-pointer"
+                        className="
+    group relative p-3 md:p-4 rounded-md
+    bg-white/50 backdrop-blur-xl border border-gray-200
+    shadow-[0_2px_8px_rgba(0,0,0,0.06)]
+    hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)]
+    hover:border-blue-400
+    transition-all duration-300 cursor-pointer
+    hover:-translate-y-1
+  "
                       >
-                        <div className="flex items-center gap-1 md:gap-1.5">
-                          <div className="text-[10px] md:text-xs flex-shrink-0 w-3 h-3 md:w-4 md:h-4 flex items-center justify-center">
-                            {tech.icon}
+                        <div className="flex items-center gap-3 md:gap-4">
+                          <div className="
+      flex-shrink-0 w-8 h-8 md:w-9 md:h-9 flex items-center justify-center
+      rounded-full bg-gradient-to-br from-blue-200 to-blue-400
+      shadow-[0_0_12px_rgba(59,130,246,0.35)]
+      group-hover:shadow-[0_0_18px_rgba(59,130,246,0.5)]
+      transition-all duration-300
+    ">
+                            <Image
+                              src={tech.icon}
+                              alt={tech.name}
+                              width={24}
+                              height={24}
+                              className="object-contain group-hover:scale-110 transition-transform"
+                            />
                           </div>
-                          <h6 className="text-[7px] md:text-[8px] font-medium text-gray-900 leading-tight">
+
+                          <h6 className="text-xs md:text-sm font-semibold text-gray-800 group-hover:text-blue-600">
                             {tech.name}
                           </h6>
                         </div>
                       </div>
+
                     ))}
                   </div>
                 </section>
