@@ -1,7 +1,7 @@
 import { legacyModernizationData } from "@/utils/dummy/legacyModernizationData";
 
 // Use SimpleNavbar
-import SimpleNavbar from "@/components/UIComponent/simple-navbar/SimpleNavbar";
+
 
 //import Breadcrumb from "@/components/DynamicPage/sections/Breadcrumb";
 import Hero from "@/components/DynamicPage/sections/Hero";
