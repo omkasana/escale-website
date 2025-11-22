@@ -1,174 +1,238 @@
-"use client";
-
-import { useParams } from "next/navigation";
-import React from "react";
-
-
+import { notFound } from "next/navigation";
+import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
+import { PORTFOLIO } from "@/utils/constant/route";
 import Banner from "@/components/UIComponent/Banner";
 import { portfolioSlides } from "@/utils/dummy/banner/PortfolioSlider";
-const PortfolioDetail = () => {
- 
+
+// Type definitions
+interface ProjectOverview {
+  title: string;
+  description: string;
+  image?: string;
+  _id: string;
+}
+
+interface PortfolioDetailItem {
+  _id: string;
+  title: string;
+  portfolioCategory: string[];
+  description: string;
+  projectOverview: ProjectOverview[];
+  projectGallery: Array<{
+    image?: string;
+    caption?: string;
+    _id: string;
+  }>;
+  seoInfo: {
+    slug: string;
+    metaTitle: string;
+    metaDescription: string;
+  };
+  startDate: string;
+  endDate: string;
+  status: string;
+}
+
+interface PortfolioApiResponse {
+  status: string;
+  message: string;
+  data: PortfolioDetailItem; 
+}
+
+interface PageProps {
+  params: {
+    slug: string;
+  };
+}
+
+// SERVER COMPONENT 
+export default async function PortfolioDetailPage({ params }: PageProps) {
+  let project: PortfolioDetailItem | null = null;
+
+  try {
+    // Call slug-specific API endpoint
+    const apiUrl = `${PORTFOLIO}/${params.slug}`;
+    console.log(" Fetching portfolio project from:", apiUrl);
+    
+    const response = await getRequest<PortfolioApiResponse>(apiUrl);
+    
+    console.log(" API Response:", response);
+
+    if (response.status === "success") {
+      project = response.data; // Direct assignment, no filtering
+    }
+  } catch (err) {
+    console.error(" Error fetching project:", err);
+  }
+
+  // If project not found, show 404
+  if (!project) {
+    console.log(" Project not found, showing 404");
+    notFound();
+  }
+
+  console.log("Rendering project:", project.title);
+
+  // Helper function to get sections by title
+  const getSectionByTitle = (title: string) => {
+    return project!.projectOverview.find((section) =>
+      section.title.toLowerCase().includes(title.toLowerCase())
+    );
+  };
+
+  // Get specific sections
+  const overviewSection = getSectionByTitle("overview") || project.projectOverview[0];
+  const challengesSection = getSectionByTitle("challenges");
+  const solutionSection = getSectionByTitle("solution");
+  const resultsSection = getSectionByTitle("results");
+  const conclusionSection = getSectionByTitle("conclusion");
+
+  // Helper to split description into list items
+  const parseListItems = (description: string): string[] => {
+    const lines = description.split(/\n+/);
+    return lines.filter((line) => line.trim().length > 0);
+  };
 
   return (
     <>
-      <Banner banners={portfolioSlides} height="half"/>
+      <Banner banners={portfolioSlides} height="half" />
 
       <div>
         {/* Project Overview */}
-        <div className="container px-4 sm:px-6 lg:px-8">
-          <div className="pt-8 sm:pt-10 pb-8 sm:pb-10">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
-              Project Overview
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl leading-relaxed pt-4">
-              Intwo, a leading IT company with a global footprint across Europe,
-              Asia, and the USA, provides a suite of services, including
-              cybersecurity, Azure solutions, consulting, and managed services.
-              Following a strategic merger, Intwo undertook a significant domain
-              migration to unify its brand presence and improve operational
-              efficiency. Recognizing the importance of maintaining its online
-              visibility, Intwo aimed to regain its previous keyword rankings
-              swiftly to optimize organic lead generation.
-            </p>
+        {overviewSection && (
+          <div className="container px-4 sm:px-6 lg:px-8">
+            <div className="pt-8 sm:pt-10 pb-8 sm:pb-10">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
+                {overviewSection.title}
+              </h1>
+              <p className="text-base sm:text-lg md:text-xl leading-relaxed pt-4">
+                {overviewSection.description}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Challenges */}
-        <div
-          className="pt-8 sm:pt-10 pb-8 sm:pb-10"
-          style={{
-            background: "linear-gradient(6deg, #4E004A 1.12%, #010042 100%)",
-          }}
-        >
-          <div className="container px-4 sm:px-6 lg:px-8">
-            <div className="text-white">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
-                The Challenges
-              </h1>
-              <ul className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3 arrow">
-                <li>
-                  <strong>Loss of Keyword Rankings:</strong> The migration to a
-                  new domain risked a drop in organic search traffic and
-                  visibility.
-                </li>
-                <li>
-                  <strong>Brand Consistency:</strong> Ensuring that the merged
-                  brand retained its identity and recognition while transitioning
-                  to a new domain.
-                </li>
-                <li>
-                  <strong>Technical SEO Issues:</strong> Potential challenges in
-                  redirecting URLs, preserving link equity, and maintaining site
-                  performance post-migration.
-                </li>
-                <li>
-                  <strong>Time Sensitivity:</strong> The urgency to regain
-                  rankings was crucial for lead generation, with a need to
-                  mitigate any loss of traffic quickly.
-                </li>
-              </ul>
+        {challengesSection && (
+          <div
+            className="pt-8 sm:pt-10 pb-8 sm:pb-10"
+            style={{
+              background: "linear-gradient(6deg, #4E004A 1.12%, #010042 100%)",
+            }}
+          >
+            <div className="container px-4 sm:px-6 lg:px-8">
+              <div className="text-white">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
+                  {challengesSection.title}
+                </h1>
+                <div className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3">
+                  {parseListItems(challengesSection.description).map((item, idx) => (
+                    <p key={idx}>{item}</p>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Solution */}
-        <div className="container px-4 sm:px-6 lg:px-8">
-          <div className="pt-8 sm:pt-10 pb-8 sm:pb-10">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left text-black">
-              Solution
-            </h1>
-            <ul className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3 arrow">
-              <li>
-                <strong>Comprehensive SEO Audit:</strong> Conducted a thorough
-                audit of the existing site to identify high-performing keywords
-                and critical pages.
-              </li>
-              <li>
-                <strong>Strategic URL Redirection:</strong> Implemented 301
-                redirects from the old domain to the new domain, ensuring that
-                all traffic and link equity were preserved.
-              </li>
-              <li>
-                <strong>Content Optimization:</strong> Reviewed and optimized
-                content on the new domain to align with target keywords and
-                improve user experience.
-              </li>
-              <li>
-                <strong>Monitoring and Analytics:</strong> Set up robust
-                tracking mechanisms to monitor traffic, keyword rankings, and
-                user engagement metrics to quickly identify and address any
-                issues.
-              </li>
-              <li>
-                <strong>Link Building Campaign:</strong> Launched a targeted
-                outreach program to regain backlinks and improve domain
-                authority.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Results */}
-        <div
-          className="pt-8 sm:pt-10 pb-8 sm:pb-10"
-          style={{
-            background: "linear-gradient(6deg, #4E004A 1.12%, #010042 100%)",
-          }}
-        >
+        {solutionSection && (
           <div className="container px-4 sm:px-6 lg:px-8">
-            <div className="text-white">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
-                Results
+            <div className="pt-8 sm:pt-10 pb-8 sm:pb-10">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left text-black">
+                {solutionSection.title}
               </h1>
-              <ul className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3 arrow">
-                <li>
-                  <strong>Rapid Recovery of Keyword Rankings:</strong> Within
-                  three months post-migration, Intwo saw a recovery of over 88%
-                  of its previous keyword rankings.
-                </li>
-                <li>
-                  <strong>Increased Organic Traffic:</strong> Organic traffic to
-                  the new domain grew by 151% within 5.4 months, surpassing
-                  pre-migration levels.
-                </li>
-                <li>
-                  <strong>Improved Brand Visibility:</strong> Enhanced online
-                  presence resulted in increased inquiries and leads,
-                  contributing to a 34% rise in conversion rates.
-                </li>
-                <li>
-                  <strong>Positive User Feedback:</strong> The new site’s user
-                  experience improvements led to longer average session
-                  durations and reduced bounce rates.
-                </li>
-              </ul>
+              <div className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3">
+                {parseListItems(solutionSection.description).map((item, idx) => (
+                  <p key={idx}>{item}</p>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
+
+        {/* Results */}
+        {resultsSection && (
+          <div
+            className="pt-8 sm:pt-10 pb-8 sm:pb-10"
+            style={{
+              background: "linear-gradient(6deg, #4E004A 1.12%, #010042 100%)",
+            }}
+          >
+            <div className="container px-4 sm:px-6 lg:px-8">
+              <div className="text-white">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
+                  {resultsSection.title}
+                </h1>
+                <div className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3">
+                  {parseListItems(resultsSection.description).map((item, idx) => (
+                    <p key={idx}>{item}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Conclusion */}
-        <div className="container px-4 sm:px-6 lg:px-8">
-          <div className="pt-8 sm:pt-10 pb-8 sm:pb-10">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left text-black">
-              Conclusion
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl leading-relaxed pt-4">
-              The domain migration following Intwo’s merger presented
-              significant challenges, but with a well-planned SEO strategy, the
-              company successfully restored its keyword rankings and enhanced
-              its online visibility. This case study highlights the importance
-              of proactive SEO measures during major business changes and serves
-              as a testament to Intwo’s commitment to maintaining its position
-              as a leader in the IT and cybersecurity space. Through effective
-              planning and execution, Intwo not only recovered but also improved
-              its organic lead generation capabilities, positioning itself for
-              future growth.
-            </p>
+        {conclusionSection && (
+          <div className="container px-4 sm:px-6 lg:px-8">
+            <div className="pt-8 sm:pt-10 pb-8 sm:pb-10">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left text-black">
+                {conclusionSection.title}
+              </h1>
+              <p className="text-base sm:text-lg md:text-xl leading-relaxed pt-4">
+                {conclusionSection.description}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Fallback: Show all projectOverview sections if specific ones not found */}
+        {!overviewSection && !challengesSection && !solutionSection && !resultsSection && !conclusionSection && (
+          <div className="container px-4 sm:px-6 lg:px-8">
+            <div className="pt-8 sm:pt-10 pb-8 sm:pb-10 space-y-8">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
+                {project.title}
+              </h1>
+              <p className="text-base sm:text-lg md:text-xl leading-relaxed">
+                {project.description}
+              </p>
+              
+              {project.projectOverview.map((section, idx) => (
+                <div key={section._id} className={idx % 2 === 1 ? "py-8" : ""}>
+                  <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4">
+                    {section.title}
+                  </h2>
+                  <p className="text-base sm:text-lg leading-relaxed whitespace-pre-line">
+                    {section.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Show message if no content available */}
+        {project.projectOverview.length === 0 && (
+          <div className="container px-4 sm:px-6 lg:px-8">
+            <div className="pt-8 sm:pt-10 pb-8 sm:pb-10 text-center">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+                {project.title}
+              </h1>
+              <p className="text-gray-600 text-lg">
+                Detailed information for this project is coming soon.
+              </p>
+              <a
+                href="/portfolio"
+                className="inline-block mt-6 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                Back to Portfolio
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
-};
-
-export default PortfolioDetail;
+}
