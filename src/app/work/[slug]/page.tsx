@@ -1,3 +1,4 @@
+//app/portfolio/[slug]/page.tsx
 import React from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -46,31 +47,32 @@ interface PageProps {
 
 // SERVER COMPONENT for SEO
 export default async function WorkDetailPage({ params }: PageProps) {
+
+
   let workProject: WorkDetailItem | null = null;
 
   try {
-    // Call slug-specific API endpoint
     const apiUrl = `${WORK}/${params.slug}`;
-    console.log("🚀 Fetching work project from:", apiUrl);
-    
+    console.log("Fetching work project from:", apiUrl);
+
     const response = await getRequest<WorkApiResponse>(apiUrl);
-    
-    console.log("✅ API Response:", response);
+
+    console.log("API Response:", response);
 
     if (response.status === "success") {
-      workProject = response.data; // Direct assignment, no filtering needed
+      workProject = response.data;
     }
   } catch (err) {
-    console.error("❌ Error fetching work project:", err);
+    console.error("Error fetching work project:", err);
   }
 
-  // If project not found, show 404
   if (!workProject) {
-    console.log("⚠️ Project not found, showing 404");
+    console.log("Project not found, showing 404");
     notFound();
   }
 
-  console.log("🎯 Rendering project:", workProject.title);
+
+  console.log(" Rendering project:", workProject.title);
 
   // Check if there's any content to display
   const hasContent = workProject.description || workProject.image || workProject.sections.length > 0;

@@ -2,7 +2,11 @@
 export const BASE_URL = "https://backend.escalesolutions.com/api";
 
 export const SERVICE = `${BASE_URL}/service`;
-export const PORTFOLIO = `${BASE_URL}/portfolio/getAll`;
+export const PORTFOLIO =
+{
+GET_ALL: `${BASE_URL}/portfolio/getAll`,
+GET_BY_SLUG :`${BASE_URL}/portfolio/getBySlug`
+} 
 export const BLOG = `${BASE_URL}/blog`;
 export const JOBS = `${BASE_URL}/jobs`;
 export const CONTACT = `${BASE_URL}/contacts`;

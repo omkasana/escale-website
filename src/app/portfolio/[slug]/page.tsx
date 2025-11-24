@@ -1,3 +1,4 @@
+//"use client";
 import { notFound } from "next/navigation";
 import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { PORTFOLIO } from "@/utils/constant/route";
@@ -36,7 +37,7 @@ interface PortfolioDetailItem {
 interface PortfolioApiResponse {
   status: string;
   message: string;
-  data: PortfolioDetailItem; 
+  data: PortfolioDetailItem;
 }
 
 interface PageProps {
@@ -45,21 +46,18 @@ interface PageProps {
   };
 }
 
-// SERVER COMPONENT 
+// SERVER COMPONENT
 export default async function PortfolioDetailPage({ params }: PageProps) {
   let project: PortfolioDetailItem | null = null;
 
   try {
     // Call slug-specific API endpoint
-    const apiUrl = `${PORTFOLIO}/${params.slug}`;
-    console.log(" Fetching portfolio project from:", apiUrl);
-    
+    const apiUrl = `${PORTFOLIO.GET_BY_SLUG}/${params.slug}`;
+
     const response = await getRequest<PortfolioApiResponse>(apiUrl);
-    
-    console.log(" API Response:", response);
 
     if (response.status === "success") {
-      project = response.data; // Direct assignment, no filtering
+      project = response.data;
     }
   } catch (err) {
     console.error(" Error fetching project:", err);
@@ -81,7 +79,8 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
   };
 
   // Get specific sections
-  const overviewSection = getSectionByTitle("overview") || project.projectOverview[0];
+  const overviewSection =
+    getSectionByTitle("overview") || project.projectOverview[0];
   const challengesSection = getSectionByTitle("challenges");
   const solutionSection = getSectionByTitle("solution");
   const resultsSection = getSectionByTitle("results");
@@ -126,9 +125,11 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
                   {challengesSection.title}
                 </h1>
                 <div className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3">
-                  {parseListItems(challengesSection.description).map((item, idx) => (
-                    <p key={idx}>{item}</p>
-                  ))}
+                  {parseListItems(challengesSection.description).map(
+                    (item, idx) => (
+                      <p key={idx}>{item}</p>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -143,9 +144,11 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
                 {solutionSection.title}
               </h1>
               <div className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3">
-                {parseListItems(solutionSection.description).map((item, idx) => (
-                  <p key={idx}>{item}</p>
-                ))}
+                {parseListItems(solutionSection.description).map(
+                  (item, idx) => (
+                    <p key={idx}>{item}</p>
+                  )
+                )}
               </div>
             </div>
           </div>
@@ -165,9 +168,11 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
                   {resultsSection.title}
                 </h1>
                 <div className="text-sm sm:text-base md:text-lg lg:text-xl pt-4 leading-relaxed space-y-3">
-                  {parseListItems(resultsSection.description).map((item, idx) => (
-                    <p key={idx}>{item}</p>
-                  ))}
+                  {parseListItems(resultsSection.description).map(
+                    (item, idx) => (
+                      <p key={idx}>{item}</p>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -189,29 +194,36 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
         )}
 
         {/* Fallback: Show all projectOverview sections if specific ones not found */}
-        {!overviewSection && !challengesSection && !solutionSection && !resultsSection && !conclusionSection && (
-          <div className="container px-4 sm:px-6 lg:px-8">
-            <div className="pt-8 sm:pt-10 pb-8 sm:pb-10 space-y-8">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
-                {project.title}
-              </h1>
-              <p className="text-base sm:text-lg md:text-xl leading-relaxed">
-                {project.description}
-              </p>
-              
-              {project.projectOverview.map((section, idx) => (
-                <div key={section._id} className={idx % 2 === 1 ? "py-8" : ""}>
-                  <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4">
-                    {section.title}
-                  </h2>
-                  <p className="text-base sm:text-lg leading-relaxed whitespace-pre-line">
-                    {section.description}
-                  </p>
-                </div>
-              ))}
+        {!overviewSection &&
+          !challengesSection &&
+          !solutionSection &&
+          !resultsSection &&
+          !conclusionSection && (
+            <div className="container px-4 sm:px-6 lg:px-8">
+              <div className="pt-8 sm:pt-10 pb-8 sm:pb-10 space-y-8">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-left">
+                  {project.title}
+                </h1>
+                <p className="text-base sm:text-lg md:text-xl leading-relaxed">
+                  {project.description}
+                </p>
+
+                {project.projectOverview.map((section, idx) => (
+                  <div
+                    key={section._id}
+                    className={idx % 2 === 1 ? "py-8" : ""}
+                  >
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4">
+                      {section.title}
+                    </h2>
+                    <p className="text-base sm:text-lg leading-relaxed whitespace-pre-line">
+                      {section.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* Show message if no content available */}
         {project.projectOverview.length === 0 && (

@@ -1,3 +1,4 @@
+//app/portfolio/page.tsx
 "use client";
 import React, { useState, useEffect } from "react";
 import Banner from "@/components/UIComponent/Banner";
@@ -54,7 +55,7 @@ const Page = () => {
         setLoading(true);
         setError(null);
         
-        const response = await getRequest<PortfolioApiResponse>(PORTFOLIO);
+        const response = await getRequest<PortfolioApiResponse>(PORTFOLIO.GET_ALL);
         
         if (response.status === "success") {
           setPortfolioData(response.data);
@@ -85,9 +86,7 @@ const Page = () => {
     // Direct match
     if (normalizedApi === normalizedButton) return true;
     
-    // Handle "Mobile Application" -> "MOBILE APP"
-    if (normalizedApi === "mobile application" && normalizedButton === "mobile app") return true;
-    if (normalizedApi === "mobile app" && normalizedButton === "mobile app") return true;
+   
     
     // Handle "Domain Migration" -> "DESIGN AND DEVELOPMENT"
     if (normalizedApi === "domain migration" && normalizedButton === "design and development") return true;
