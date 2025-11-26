@@ -18,7 +18,7 @@ export default async function BlogDetail({ params }: PageProps) {
 
   try {
     const response = await getRequest(`${BLOG.GET_BY_SLUG}/${slug}`);
-console.log(BLOG.GET_BY_SLUG);
+    
     if (response.status === "success") {
       blogData = response.data;
     }
