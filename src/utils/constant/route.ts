@@ -7,7 +7,12 @@ export const PORTFOLIO =
 GET_ALL: `${BASE_URL}/portfolio/getAll`,
 GET_BY_SLUG :`${BASE_URL}/portfolio/getBySlug`
 } 
-export const BLOG = `${BASE_URL}/blog`;
+export const BLOG = {
+  GET_ALL: `${BASE_URL}/blogs/getAll`,
+  GET_BY_SLUG: `${BASE_URL}/blogs/getBySlug`
+};
+
+
 export const JOBS = `${BASE_URL}/jobs`;
 export const CONTACT = `${BASE_URL}/contacts`;
 export const JOB_APPLICATION = `${BASE_URL}/jobApplications`;
