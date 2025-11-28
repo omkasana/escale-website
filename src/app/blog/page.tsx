@@ -16,8 +16,8 @@ export default function BlogPage() {
     const fetchBlogs = async () => {
       try {
         setLoading(true);
-        // ✅ CHANGE: Use BLOG.GET_ALL
-        const response = await getRequest(BLOG.GET_ALL);
+       
+        const response = await getRequest(BLOG.GET_BY_SLUG);
 
         if (response.status === "success") {
           setBlogData(response.data);

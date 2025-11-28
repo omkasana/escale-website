@@ -1,14 +1,28 @@
 import { notFound } from "next/navigation";
 import React from "react";
 import Image from "next/image";
+import parse from 'html-react-parser'; 
 import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { BLOG } from "@/utils/constant/route";
+import BlogContactForm from "@/components/UIComponent/BlogContactForm";
 
 interface PageProps {
   params: Promise<{
     slug: string;
   }>;
 }
+
+// function to change the rich text editor text to normal 
+const decodeHtml = (html: string): string => {
+  return html
+    .replace(/\\u003C/g, '<')
+    .replace(/\\u003E/g, '>')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+};
 
 // SERVER COMPONENT
 export default async function BlogDetail({ params }: PageProps) {
@@ -18,7 +32,7 @@ export default async function BlogDetail({ params }: PageProps) {
 
   try {
     const response = await getRequest(`${BLOG.GET_BY_SLUG}/${slug}`);
-    
+    console.log("slug url blog by slug ", BLOG.GET_BY_SLUG);
     if (response.status === "success") {
       blogData = response.data;
     }
@@ -26,12 +40,12 @@ export default async function BlogDetail({ params }: PageProps) {
     console.error("Error fetching blog:", err);
   }
 
-  // not  404 found 
+  // not 404 found
   if (!blogData) {
     notFound();
   }
 
-  // function for scroll  for Table of Contents
+  // function for scroll for Table of Contents
   const TableOfContentsClient = ({ items }: { items: any[] }) => {
     return (
       <nav className="text-sm">
@@ -42,7 +56,7 @@ export default async function BlogDetail({ params }: PageProps) {
                 className="text-gray-600 hover:text-red-500 transition-colors block leading-snug"
                 href={`#${item._id || item.id}`}
               >
-                {item.title || item.label}
+                {item.sectionTitle || item.title || item.label}
               </a>
             </li>
           ))}
@@ -66,9 +80,9 @@ export default async function BlogDetail({ params }: PageProps) {
             {blogData.title}
           </h1>
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
-            {blogData.publishedDate && (
+            {blogData.date && (
               <span className="border border-white px-1.5 sm:px-2 py-0.5 sm:py-1 rounded text-[9px] sm:text-xs">
-                {new Date(blogData.publishedDate).toLocaleDateString()}
+                {new Date(blogData.date).toLocaleDateString()}
               </span>
             )}
             {blogData.category && (
@@ -111,13 +125,13 @@ export default async function BlogDetail({ params }: PageProps) {
                 </div>
               )}
 
-              {/* Table of Contents */}
-              {blogData.sections && blogData.sections.length > 0 && (
+              {/* Table of Contents  */}
+              {blogData.blogContent && blogData.blogContent.length > 0 && (
                 <div>
                   <h6 className="text-xs font-semibold text-gray-500 mb-4 uppercase tracking-wide">
                     Table of Contents
                   </h6>
-                  <TableOfContentsClient items={blogData.sections} />
+                  <TableOfContentsClient items={blogData.blogContent} />
                 </div>
               )}
             </div>
@@ -128,9 +142,9 @@ export default async function BlogDetail({ params }: PageProps) {
             <article className="prose prose-gray max-w-none">
               {/* Description/Introduction */}
               {blogData.description && (
-                <p className="text-gray-700 text-xs sm:text-sm md:text-base lg:text-base leading-relaxed mb-3 sm:mb-4 md:mb-5">
-                  {blogData.description}
-                </p>
+                <div className="text-gray-700 text-xs sm:text-sm md:text-base lg:text-base leading-relaxed mb-3 sm:mb-4 md:mb-5">
+                  {parse(decodeHtml(blogData.description))}
+                </div>
               )}
 
               {/* Featured Image */}
@@ -147,26 +161,26 @@ export default async function BlogDetail({ params }: PageProps) {
               )}
 
               {/* Dynamic Sections */}
-              {blogData.sections &&
-                blogData.sections.map((section: any, idx: number) => (
+              {blogData.blogContent &&
+                blogData.blogContent.map((section: any, idx: number) => (
                   <div key={section._id || idx}>
                     <h2
                       id={section._id || `section-${idx}`}
                       className="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-gray-900 mt-5 sm:mt-7 md:mt-9 mb-2 sm:mb-3 md:mb-4 scroll-mt-24"
                     >
-                      {section.title}
+                      {section.sectionTitle}
                     </h2>
-                    <p className="text-gray-700 text-xs sm:text-sm md:text-base lg:text-base leading-relaxed mb-3 sm:mb-4 md:mb-5 whitespace-pre-line">
-                      {section.content || section.description}
-                    </p>
+                    <div className="text-gray-700 text-xs sm:text-sm md:text-base lg:text-base leading-relaxed mb-3 sm:mb-4 md:mb-5">
+                      {parse(decodeHtml(section.sectionDescription || ''))}
+                    </div>
                   </div>
                 ))}
 
-              {/* If no sections, show full content */}
-              {(!blogData.sections || blogData.sections.length === 0) &&
+              {/* If no sections, show full content -*/}
+              {(!blogData.blogContent || blogData.blogContent.length === 0) &&
                 blogData.content && (
-                  <div className="text-gray-700 text-xs sm:text-sm md:text-base lg:text-base leading-relaxed whitespace-pre-line">
-                    {blogData.content}
+                  <div className="text-gray-700 text-xs sm:text-sm md:text-base lg:text-base leading-relaxed">
+                    {parse(decodeHtml(blogData.content))}
                   </div>
                 )}
             </article>
@@ -215,76 +229,13 @@ export default async function BlogDetail({ params }: PageProps) {
             </div>
           </main>
 
+
+
           {/* RIGHT SIDEBAR - Contact Form */}
+          {/* ✅ RIGHT SIDEBAR - Contact Form */}
           <aside className="hidden lg:block lg:col-span-3">
             <div className="lg:sticky lg:top-24">
-              <div className="bg-gradient-to-br from-gray-50 to-white rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                <div className="relative h-32 overflow-hidden">
-                  <Image
-                    src="/images/blog/product-design.webp"
-                    alt="Get in Touch"
-                    width={400}
-                    height={128}
-                    className="w-full h-full object-cover opacity-90"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent" />
-                  <h3 className="absolute bottom-3 left-4 text-white font-bold text-sm">
-                    Get in Touch
-                  </h3>
-                </div>
-
-                <div className="p-4">
-                  <p className="text-xs text-gray-600 mb-4 leading-relaxed">
-                    Have a project in mind? Let's discuss how we can help.
-                  </p>
-
-                  <form method="post" className="space-y-3">
-                    <input
-                      type="hidden"
-                      name="action"
-                      value="my_form_submission"
-                    />
-
-                    <div>
-                      <input
-                        type="text"
-                        name="name"
-                        placeholder="Your Name"
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <input
-                        type="email"
-                        name="email"
-                        placeholder="Your Email"
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <input
-                        type="tel"
-                        name="phone"
-                        maxLength={11}
-                        placeholder="Phone Number"
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-sm"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full bg-red-500 text-white px-4 py-2.5 rounded-lg font-medium text-sm hover:bg-red-600 transition shadow-sm"
-                    >
-                      Send Message
-                    </button>
-                  </form>
-                </div>
-              </div>
+              <BlogContactForm />
             </div>
           </aside>
         </div>

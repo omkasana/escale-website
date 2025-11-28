@@ -14,7 +14,7 @@ export const BLOG = {
 
 
 export const JOBS = `${BASE_URL}/jobs`;
-export const CONTACT = `${BASE_URL}/contacts`;
+export const CONTACT = `${BASE_URL}/contacts/create`;
 export const JOB_APPLICATION = `${BASE_URL}/jobApplications`;
 export const FAQ = `${BASE_URL}/faq`;
 export const TERMS_OF_SERVICE = `${BASE_URL}/termsOfService`;
