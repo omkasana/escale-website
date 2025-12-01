@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { ConsultantInfo } from '@/types/microCategory';
 import { Phone, Mail, MessageCircle, Send, CheckCircle, Clock, Users } from 'lucide-react';
+import { postRequest } from '@/utils/ApiFunction/ApiGenericFunction';
+import { CONTACT } from '@/utils/constant/route';
 
 interface InquiryFormProps {
   consultant: ConsultantInfo;
@@ -14,7 +16,7 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
     name: '',
     email: '',
     company: '',
-    phone: '',
+    phoneNumber: '', 
     projectType: '',
     budget: '',
     timeline: '',
@@ -23,6 +25,7 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData(prev => ({
@@ -34,12 +37,44 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage(null);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    try {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phoneNumber: formData.phoneNumber,
+        companyName: formData.company,
+        message: `
+Service: ${serviceTitle}
+Project Type: ${formData.projectType || 'Not specified'}
+Budget: ${formData.budget || 'Not specified'}
+Timeline: ${formData.timeline || 'Not specified'}
+
+Details:
+${formData.message || 'No additional details provided'}
+        `.trim(),
+        leadSource: `Service Page - ${serviceTitle}`, 
+      };
+
+      console.log("📤 Sending inquiry:", payload);
+
+      // dta to backend 
+      const response = await postRequest(CONTACT, payload);
+
+      console.log("✅ Response:", response);
+
+      if (response.status === "success") {
+        setIsSubmitted(true);
+      } else {
+        setErrorMessage(response.message || "Something went wrong. Please try again.");
+      }
+    } catch (error: any) {
+      console.error("❌ Error submitting form:", error);
+      setErrorMessage(error.message || "Failed to send inquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (isSubmitted) {
@@ -167,6 +202,13 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
           <div className="lg:col-span-2">
             <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
               
+              {/* ✅ Error Message */}
+              {errorMessage && (
+                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
+                  <p className="text-red-700 text-sm">{errorMessage}</p>
+                </div>
+              )}
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 
                 {/* Basic Info */}
@@ -181,7 +223,8 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="John Doe"
                     />
                   </div>
@@ -196,7 +239,8 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="john@company.com"
                     />
                   </div>
@@ -212,7 +256,8 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Your Company"
                     />
                   </div>
@@ -223,10 +268,12 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                     </label>
                     <input
                       type="tel"
-                      name="phone"
-                      value={formData.phone}
+                      name="phoneNumber"
+                      value={formData.phoneNumber}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      maxLength={15}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="+1 (555) 123-4567"
                     />
                   </div>
@@ -242,7 +289,8 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                       name="projectType"
                       value={formData.projectType}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <option value="">Select Type</option>
                       <option value="modernization">Legacy Modernization</option>
@@ -260,7 +308,8 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <option value="">Select Budget</option>
                       <option value="10k-50k">$10K - $50K</option>
@@ -278,7 +327,8 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                       name="timeline"
                       value={formData.timeline}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <option value="">Select Timeline</option>
                       <option value="asap">ASAP</option>
@@ -299,7 +349,8 @@ const InquiryForm = ({ consultant, serviceTitle }: InquiryFormProps) => {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 resize-none"
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 resize-none disabled:opacity-50 disabled:cursor-not-allowed"
                     placeholder="Tell us about your project requirements, current challenges, and goals..."
                   />
                 </div>

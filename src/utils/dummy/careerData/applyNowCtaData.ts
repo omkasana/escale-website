@@ -4,6 +4,6 @@ export const applyNowCtaData: ApplyNowCtaData = {
   title: "Looking for a company that'll value your potential?",
   subtitle: "Look no further.",
   buttonText: "Apply Now",
-  buttonLink: "/careers/apply",
+  buttonLink: "/jobs",
   backgroundImage: "/images/applynow.avif"
 };

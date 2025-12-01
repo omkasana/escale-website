@@ -17,7 +17,7 @@ export default function BlogPage() {
       try {
         setLoading(true);
        
-        const response = await getRequest(BLOG.GET_BY_SLUG);
+        const response = await getRequest(BLOG.GET_ALL);
 
         if (response.status === "success") {
           setBlogData(response.data);

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { CONTACT } from "@/utils/constant/route";
-import { postRequest } from "@/utils/ApiFunction/ApiGenericFunction"; 
+import { postRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 
 export default function BlogContactForm() {
   const [formData, setFormData] = useState({
@@ -37,26 +37,31 @@ export default function BlogContactForm() {
         leadSource: "Blog Page",
       };
 
+      console.log("📤 Sending from Blog Contact Form:", payload);
+
       const data = await postRequest(CONTACT, payload);
 
+      console.log("✅ Response:", data);
 
+      // ✅ Show custom success message (not backend message)
       if (data.status === "success") {
         setMessage({
           type: "success",
-          text: data.message || "Message sent successfully! We'll get back to you soon.",
+          text: "Thank you! We'll get back to you soon.", // ✅ Custom message
         });
+        // Clear form on success
         setFormData({ name: "", email: "", phoneNumber: "" });
       } else {
         setMessage({
           type: "error",
-          text: data.message || "Something went wrong. Please try again.",
+          text: "Something went wrong. Please try again.",
         });
       }
     } catch (error: any) {
-      console.error("Error submitting form:", error);
+      console.error("❌ Error submitting form:", error);
       setMessage({
         type: "error",
-        text: error.message || "Failed to send message. Please try again later.",
+        text: "Failed to send message. Please try again later.",
       });
     } finally {
       setLoading(false);
@@ -84,6 +89,7 @@ export default function BlogContactForm() {
           Have a project in mind? Let's discuss how we can help.
         </p>
 
+        {/* ✅ Success/Error Message */}
         {message && (
           <div
             className={`mb-3 p-2 rounded text-xs ${
