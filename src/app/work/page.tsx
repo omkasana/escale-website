@@ -7,7 +7,6 @@ import Banner from "@/components/UIComponent/Banner";
 import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { WORK } from "@/utils/constant/route";
 
-// Type definitions matching your Work API structure
 interface WorkSection {
   title: string;
   sectionDescription: string;
@@ -49,7 +48,6 @@ const WorkPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch work data when component mounts
   useEffect(() => {
     const fetchWork = async () => {
       try {
@@ -78,7 +76,6 @@ const WorkPage = () => {
     <>
       <Banner banners={homepageSlides} height="half" />
 
-      {/* Loading State */}
       {loading && (
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
@@ -88,7 +85,6 @@ const WorkPage = () => {
         </div>
       )}
 
-      {/* Error State */}
       {error && !loading && (
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
@@ -119,76 +115,67 @@ const WorkPage = () => {
         </div>
       )}
 
-      {/* Work Grid - Original UI */}
       {!loading && !error && (
         <>
           {workData.length > 0 ? (
             <div className="min-h-screen mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
-              {workData.map((item, index) => {
-                const work = item.seoInfo.slug;
+              {workData.map((item) => (
+                <div
+                  key={item._id}
+                  className="flex flex-col items-center rounded-2xl p-4"
+                >
+                  <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2">
+                    {item.title}
+                  </h2>
 
-                return (
-                  <div
-                    key={item._id}
-                    className="flex flex-col items-center rounded-2xl p-4"
-                  >
-                    <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2">
-                      {item.title}
-                    </h2>
+                  {/*  image container */}
+                  <div className="relative overflow-hidden rounded-xl w-full max-w-[400px] aspect-[4/5] bg-gradient-to-br from-purple-100 to-blue-100">
+                    <Image
+                      src={item.image || ""}
+                      alt={item.title}
+                      fill
+                      className="object-cover rounded-xl transition-transform duration-900 ease-in-out hover:scale-110"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
 
-                    {/* Image container - only show if image exists */}
-                    {item.image && (
-                      <div className="relative overflow-hidden rounded-xl w-full max-w-[400px] aspect-[4/5] bg-gradient1">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          className="object-cover rounded-xl transition-transform duration-900 ease-in-out hover:scale-115"
-                        />
-
-                        {/* Buttons with meta tags if available */}
-                        {item.seoInfo.metaTags && item.seoInfo.metaTags.length > 0 && (
-                          <>
-                            <button className="absolute bottom-4 ml-2 px-4 sm:px-6 py-2 text-white border rounded-3xl cursor-pointer hover:bg-white hover:text-black border-white text-sm shadow-md transition z-10">
-                              {item.seoInfo.metaTags[0]}
+                    {/* Meta tag buttons */}
+                    {item.seoInfo.metaTags &&
+                      item.seoInfo.metaTags.length > 0 && (
+                        <>
+                          <button className="absolute bottom-4 left-2 px-4 sm:px-6 py-2 text-white border rounded-3xl cursor-pointer hover:bg-white hover:text-black border-white text-sm shadow-md transition z-10">
+                            {item.seoInfo.metaTags[0]}
+                          </button>
+                          {item.seoInfo.metaTags[1] && (
+                            <button className="absolute bottom-4 right-2 px-4 sm:px-6 py-2 text-white border rounded-3xl cursor-pointer hover:bg-white hover:text-black border-white text-sm shadow-md transition z-10">
+                              {item.seoInfo.metaTags[1]}
                             </button>
-                            {item.seoInfo.metaTags[1] && (
-                              <button className="absolute bottom-4 ml-[130px] px-4 sm:px-6 py-2 text-white border rounded-3xl cursor-pointer hover:bg-white hover:text-black border-white text-sm shadow-md transition z-10">
-                                {item.seoInfo.metaTags[1]}
-                              </button>
-                            )}
-                          </>
-                        )}
+                          )}
+                        </>
+                      )}
+                  </div>
+
+                  <div className="flex justify-evenly items-center mt-3 gap-4">
+                    {(item.description || item.seoInfo.metaDescription) && (
+                      <div className="flex-1 text-center">
+                        <p className="text-gray-600 text-sm sm:text-base max-w-[350px] mx-auto">
+                          {item.description || item.seoInfo.metaDescription}
+                        </p>
                       </div>
                     )}
 
-                    <div className="flex justify-evenly items-center mt-3 gap-4">
-                      {/* Description */}
-                      {(item.description || item.seoInfo.metaDescription) && (
-                        <div className="flex-1 text-center">
-                          <p className="text-gray-600 text-sm sm:text-base max-w-[350px] mx-auto">
-                            {item.description || item.seoInfo.metaDescription}
-                          </p>
-                        </div>
-                      )}
-
-                      {/* View Project Button */}
-                      <div className="flex-1 flex justify-center">
-                        <Link
-                          key={index}
-                          href={`/work/${work}`}
-                          passHref
-                          className="cursor-pointer"
-                        >
-                          <button className="px-5 py-2 bg-gradient-to-r from-black to-gray-700 text-white rounded-2xl text-sm sm:text-base shadow-md hover:from-gray-700 hover:to-black transition">
-                            View Project
-                          </button>
-                        </Link>
-                      </div>
+                    <div className="flex-1 flex justify-center">
+                      <Link
+                        href={`/work/${item.seoInfo.slug}`}
+                        className="cursor-pointer"
+                      >
+                        <button className="px-5 py-2 bg-gradient-to-r from-black to-gray-700 text-white rounded-2xl text-sm sm:text-base shadow-md hover:from-gray-700 hover:to-black transition">
+                          View Project
+                        </button>
+                      </Link>
                     </div>
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           ) : (
             <div className="min-h-screen flex items-center justify-center">

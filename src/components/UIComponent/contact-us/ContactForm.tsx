@@ -7,6 +7,8 @@ import IN from "country-flag-icons/react/3x2/IN";
 import GB from "country-flag-icons/react/3x2/GB";
 import { ContactFormData, FormErrors } from "@/types/contact-us/contact";
 import { contactFormData } from "@/utils/dummy/contact-us/contactData";
+import { postRequest } from "@/utils/ApiFunction/ApiGenericFunction";
+import { CONTACT } from "@/utils/constant/route";
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -19,6 +21,10 @@ const ContactForm: React.FC = () => {
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   // Validation functions
   const validateEmail = (email: string): boolean => {
@@ -99,25 +105,57 @@ const ContactForm: React.FC = () => {
     }
 
     setIsSubmitting(true);
+    setSubmitStatus(null);
 
     try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+          const payload = {
+        name: formData.name,
+        email: formData.email,
+        phoneNumber: formData.phone, 
+        companyName: formData.companyName,
+        message: formData.message,
+        leadSource: "Contact Page", 
+      };
 
-      console.log("Form submitted:", formData);
-      alert("Thank you! Your message has been sent successfully.");
+      console.log("📤 Sending from Contact Form:", payload);
 
-      // Reset form
-      setFormData({
-        name: "",
-        companyName: "",
-        email: "",
-        phone: "",
-        message: "",
+      // ✅ Send to backend
+      const response = await postRequest(CONTACT, payload);
+
+      console.log("✅ Response:", response);
+
+      if (response.status === "success") {
+        setSubmitStatus({
+          type: "success",
+          message: "Thank you! Your message has been sent successfully.",
+        });
+
+        // Reset form
+        setFormData({
+          name: "",
+          companyName: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
+        setErrors({});
+
+        // hides success msg after time 
+        // setTimeout(() => {
+        //   setSubmitStatus(null);
+        // }, 15000);
+      } else {
+        setSubmitStatus({
+          type: "error",
+          message: "Something went wrong. Please try again.",
+        });
+      }
+    } catch (error: any) {
+      console.error("❌ Error submitting form:", error);
+      setSubmitStatus({
+        type: "error",
+        message: error.message || "Failed to send message. Please try again.",
       });
-      setErrors({});
-    } catch (error) {
-      alert("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -153,10 +191,9 @@ const ContactForm: React.FC = () => {
 
   return (
     <section className="w-full">
-      {/* Wrapper div with scale-y-90 to reduce height by 10% */}
-      <div className="w-full  scale-y-90 origin-top px-4 sm:px-6 md:px-2 lg:px-4">
+      <div className="w-full scale-y-90 origin-top px-4 sm:px-6 md:px-2 lg:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 lg:gap-12">
-          {/* Left Side - Contact Info - Order 2 on mobile, Order 1 on desktop */}
+          {/* Left Side - Contact Info */}
           <div className="w-full order-2 lg:order-1 lg:pt-20">
             <h2 className="text-xl sm:text-2xl md:text-2xl lg:text-3xl font-bold mb-3 sm:mb-4">
               {contactFormData.heading}
@@ -190,11 +227,25 @@ const ContactForm: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Side (Form) - Order 1 on mobile, Order 2 on desktop */}
+          {/* Right Side - Form */}
           <div className="bg-white shadow-lg rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 lg:p-8 w-full order-1 lg:order-2">
             <h3 className="text-lg sm:text-xl md:text-xl font-semibold mb-4 sm:mb-5">
               {contactFormData.formHeading}
             </h3>
+
+            {/* ✅ Success/Error Message */}
+            {submitStatus && (
+              <div
+                className={`mb-4 p-3 rounded-lg text-sm ${
+                  submitStatus.type === "success"
+                    ? "bg-green-50 text-green-700 border border-green-200"
+                    : "bg-red-50 text-red-700 border border-red-200"
+                }`}
+              >
+                {submitStatus.message}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
               {/* Name */}
               <div>
@@ -204,9 +255,10 @@ const ContactForm: React.FC = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder={contactFormData.formPlaceholders.name}
+                  disabled={isSubmitting}
                   className={`w-full px-3 sm:px-4 py-2 sm:py-2.5 border ${
                     errors.name ? "border-red-500" : "border-gray-300"
-                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition`}
+                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition disabled:opacity-50 disabled:cursor-not-allowed`}
                 />
                 {errors.name && (
                   <p className="mt-1 text-xs sm:text-sm text-red-500">
@@ -223,7 +275,8 @@ const ContactForm: React.FC = () => {
                   value={formData.companyName}
                   onChange={handleChange}
                   placeholder={contactFormData.formPlaceholders.companyName}
-                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition"
+                  disabled={isSubmitting}
+                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -235,9 +288,10 @@ const ContactForm: React.FC = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder={contactFormData.formPlaceholders.email}
+                  disabled={isSubmitting}
                   className={`w-full px-3 sm:px-4 py-2 sm:py-2.5 border ${
                     errors.email ? "border-red-500" : "border-gray-300"
-                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition`}
+                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition disabled:opacity-50 disabled:cursor-not-allowed`}
                 />
                 {errors.email && (
                   <p className="mt-1 text-xs sm:text-sm text-red-500">
@@ -256,9 +310,10 @@ const ContactForm: React.FC = () => {
                   onKeyDown={handlePhoneKeyDown}
                   maxLength={11}
                   placeholder={contactFormData.formPlaceholders.phone}
+                  disabled={isSubmitting}
                   className={`w-full px-3 sm:px-4 py-2 sm:py-2.5 border ${
                     errors.phone ? "border-red-500" : "border-gray-300"
-                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition`}
+                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base transition disabled:opacity-50 disabled:cursor-not-allowed`}
                 />
                 {errors.phone && (
                   <p className="mt-1 text-xs sm:text-sm text-red-500">
@@ -274,9 +329,10 @@ const ContactForm: React.FC = () => {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder={contactFormData.formPlaceholders.message}
+                  disabled={isSubmitting}
                   className={`w-full px-3 sm:px-4 py-2 sm:py-2.5 border ${
                     errors.message ? "border-red-500" : "border-gray-300"
-                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-sm sm:text-base transition`}
+                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-sm sm:text-base transition disabled:opacity-50 disabled:cursor-not-allowed`}
                   rows={4}
                 ></textarea>
                 {errors.message && (

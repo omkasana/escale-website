@@ -1,6 +1,6 @@
 import { legacyModernizationData } from "@/utils/dummy/legacyModernizationData";
 
-// Use SimpleNavbar
+
 
 
 //import Breadcrumb from "@/components/DynamicPage/sections/Breadcrumb";
