@@ -87,6 +87,7 @@ export default function JobApplicationPage({ jobTitle, jobId, jobSlug }: JobAppl
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
     
+    // ✅ Resume NOT required
     const requiredFields = [
       'firstName', 'lastName', 'email', 'phone', 'location',
       'currentPosition', 'totalExperience', 'noticePeriod',
@@ -115,10 +116,6 @@ export default function JobApplicationPage({ jobTitle, jobId, jobSlug }: JobAppl
       newErrors.portfolioUrl = formValidationMessages.url;
     }
     
-    if (!formData.resume) {
-      newErrors.resume = formValidationMessages.required;
-    }
-    
     if (!formData.agreedToTerms) {
       newErrors.agreedToTerms = formValidationMessages.required;
     }
@@ -127,6 +124,7 @@ export default function JobApplicationPage({ jobTitle, jobId, jobSlug }: JobAppl
     return Object.keys(newErrors).length === 0;
   };
 
+  // ✅ Simple JSON submission (no base64)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -139,62 +137,70 @@ export default function JobApplicationPage({ jobTitle, jobId, jobSlug }: JobAppl
     setSubmitError(null);
     
     try {
-      const submitData = new FormData();
-      
-      submitData.append('firstName', formData.firstName.trim());
-      submitData.append('lastName', formData.lastName.trim());
-      submitData.append('email', formData.email.trim());
-      submitData.append('phone', formData.phone.trim());
-      submitData.append('location', formData.location.trim());
-      
-      submitData.append('currentPosition', formData.currentPosition.trim());
-      submitData.append('currentCompany', formData.currentCompany?.trim() || '');
-      submitData.append('totalExperience', formData.totalExperience);
-      submitData.append('expectedSalary', formData.expectedSalary?.trim() || '');
-      submitData.append('noticePeriod', formData.noticePeriod);
-      
-      submitData.append('highestEducation', formData.highestEducation);
-      submitData.append('instituteName', formData.instituteName.trim());
-      submitData.append('graduationYear', formData.graduationYear);
-      
-      submitData.append('technicalSkills', formData.technicalSkills.trim());
-      submitData.append('relevantExperience', formData.relevantExperience?.trim() || '');
-      
-      submitData.append('linkedinProfileUrl', formData.linkedinProfile.trim());
-      submitData.append('portfolioUrl', formData.portfolioUrl?.trim() || '');
-      
-      submitData.append('coverLetter', formData.coverLetter?.trim() || '');
-      submitData.append('source', formData.referralSource || '');
-      
-      if (formData.resume) {
-        submitData.append('resume', formData.resume, formData.resume.name);
-      }
+      // ✅ Build JSON payload (resume field empty if not uploaded)
+      const applicationData = {
+        // Personal Information
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        location: formData.location.trim(),
+        
+        // Professional Information
+        currentPosition: formData.currentPosition.trim(),
+        currentCompany: formData.currentCompany?.trim() || '',
+        totalExperience: formData.totalExperience,
+        expectedSalary: formData.expectedSalary?.trim() || '',
+        noticePeriod: formData.noticePeriod,
+        
+        // Education
+        highestEducation: formData.highestEducation,
+        instituteName: formData.instituteName.trim(),
+        graduationYear: formData.graduationYear,
+        
+        // Skills & Experience
+        technicalSkills: formData.technicalSkills.trim(),
+        relevantExperience: formData.relevantExperience?.trim() || '',
+        
+        // Documents & Links
+        resume: '', // ✅ Empty string (optional field)
+        linkedinProfileUrl: formData.linkedinProfile.trim(),
+        portfolioUrl: formData.portfolioUrl?.trim() || '',
+        
+        // Additional Info
+        coverLetter: formData.coverLetter?.trim() || '',
+        source: formData.referralSource || '',
+      };
 
-      submitData.append('jobId', jobId);
-      submitData.append('jobTitle', jobTitle);
+      console.log("📤 Sending application data:");
+      console.log("   - Total fields:", Object.keys(applicationData).length);
 
-      console.log("📤 Submitting application...");
-
+      // ✅ Send as JSON
       const response = await fetch(JOB_APPLICATION, {
         method: 'POST',
-        body: submitData,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(applicationData),
       });
 
-      const data = await response.json();
-      console.log("📥 Received response data:", data);
+      console.log("📥 Response Status:", response.status);
 
-      console.log("✅ Response:", response.status, data);
+      const data = await response.json();
+      console.log("📥 Response Data:", data);
 
       if (response.ok && data.status === 'success') {
+        console.log("✅ Application submitted successfully!");
         setShowSuccessModal(true);
         setFormData(getInitialFormData());
         setErrors({});
       } else {
+        console.error("❌ Submission failed:", data.message);
         setSubmitError(data.message || 'Failed to submit application. Please try again.');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } catch (error: any) {
-      console.error('❌ Error:', error);
+      console.error('❌ Error:', error.message);
       setSubmitError('Network error. Please check your connection and try again.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
@@ -636,29 +642,7 @@ export default function JobApplicationPage({ jobTitle, jobId, jobSlug }: JobAppl
               </div>
               
               <div className="space-y-4">
-                <div>
-                  <label htmlFor="resume" className="block text-sm font-medium text-gray-700 mb-2">
-                    Upload Resume *
-                  </label>
-                  <input
-                    type="file"
-                    id="resume"
-                    name="resume"
-                    onChange={handleFileChange}
-                    disabled={isSubmitting}
-                    accept=".pdf,.doc,.docx"
-                    className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 disabled:opacity-50 disabled:cursor-not-allowed ${
-                      errors.resume ? 'border-red-500' : 'border-gray-300'
-                    }`}
-                  />
-                  <p className="text-xs text-gray-500 mt-1">
-                    Accepted formats: PDF, DOC, DOCX (Max 5MB)
-                  </p>
-                  {errors.resume && <p className="text-red-500 text-xs mt-1">{errors.resume}</p>}
-                  {formData.resume && (
-                    <p className="text-sm text-green-600 mt-2">✓ Selected: {formData.resume.name}</p>
-                  )}
-                </div>
+                {/* ✅ Resume field removed - not needed if sending empty string */}
                 
                 <div>
                   <label htmlFor="linkedinProfile" className="block text-sm font-medium text-gray-700 mb-2">
