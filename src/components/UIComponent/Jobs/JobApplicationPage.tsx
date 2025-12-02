@@ -1,3 +1,4 @@
+// components/UIComponent/Jobs/jobApplicationPage.tsx
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -27,20 +28,16 @@ import {
 interface JobApplicationPageProps {
   jobTitle: string;
   jobId: string;
+  jobSlug: string;
 }
 
-export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPageProps) {
+export default function JobApplicationPage({ jobTitle, jobId, jobSlug }: JobApplicationPageProps) {
   const [formData, setFormData] = useState<JobApplicationData>(getInitialFormData());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  
-  // ✅ Toggle between modal (true) or inline message (false)
-  const [useModal, setUseModal] = useState(true);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // ✅ Lock scroll when modal is open
   useEffect(() => {
     if (showSuccessModal) {
       document.body.style.overflow = 'hidden';
@@ -140,38 +137,43 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
     
     setIsSubmitting(true);
     setSubmitError(null);
-    setShowSuccessMessage(false);
     
     try {
       const submitData = new FormData();
       
-      submitData.append('name', `${formData.firstName} ${formData.lastName}`);
-      submitData.append('email', formData.email);
-      submitData.append('phoneNumber', formData.phone);
-      submitData.append('location', formData.location);
-      submitData.append('currentPosition', formData.currentPosition);
-      submitData.append('currentCompany', formData.currentCompany || '');
+      submitData.append('firstName', formData.firstName.trim());
+      submitData.append('lastName', formData.lastName.trim());
+      submitData.append('email', formData.email.trim());
+      submitData.append('phone', formData.phone.trim());
+      submitData.append('location', formData.location.trim());
+      
+      submitData.append('currentPosition', formData.currentPosition.trim());
+      submitData.append('currentCompany', formData.currentCompany?.trim() || '');
       submitData.append('totalExperience', formData.totalExperience);
-      submitData.append('expectedSalary', formData.expectedSalary || '');
+      submitData.append('expectedSalary', formData.expectedSalary?.trim() || '');
       submitData.append('noticePeriod', formData.noticePeriod);
+      
       submitData.append('highestEducation', formData.highestEducation);
-      submitData.append('instituteName', formData.instituteName);
+      submitData.append('instituteName', formData.instituteName.trim());
       submitData.append('graduationYear', formData.graduationYear);
-      submitData.append('technicalSkills', formData.technicalSkills);
-      submitData.append('relevantExperience', formData.relevantExperience || '');
-      submitData.append('linkedinProfile', formData.linkedinProfile);
-      submitData.append('portfolioUrl', formData.portfolioUrl || '');
-      submitData.append('coverLetter', formData.coverLetter || '');
-      submitData.append('referralSource', formData.referralSource || '');
-      submitData.append('jobId', jobId);
-      submitData.append('jobTitle', jobTitle);
-      submitData.append('leadSource', `Job Application - ${jobTitle}`);
+      
+      submitData.append('technicalSkills', formData.technicalSkills.trim());
+      submitData.append('relevantExperience', formData.relevantExperience?.trim() || '');
+      
+      submitData.append('linkedinProfileUrl', formData.linkedinProfile.trim());
+      submitData.append('portfolioUrl', formData.portfolioUrl?.trim() || '');
+      
+      submitData.append('coverLetter', formData.coverLetter?.trim() || '');
+      submitData.append('source', formData.referralSource || '');
       
       if (formData.resume) {
-        submitData.append('resume', formData.resume);
+        submitData.append('resume', formData.resume, formData.resume.name);
       }
 
-      console.log("📤 Submitting job application for:", jobTitle);
+      submitData.append('jobId', jobId);
+      submitData.append('jobTitle', jobTitle);
+
+      console.log("📤 Submitting application...");
 
       const response = await fetch(JOB_APPLICATION, {
         method: 'POST',
@@ -179,21 +181,12 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
       });
 
       const data = await response.json();
+      console.log("📥 Received response data:", data);
 
-      console.log("✅ Response:", data);
+      console.log("✅ Response:", response.status, data);
 
       if (response.ok && data.status === 'success') {
-        if (useModal) {
-          setShowSuccessModal(true);
-        } else {
-          setShowSuccessMessage(true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          
-          setTimeout(() => {
-            setShowSuccessMessage(false);
-          }, 10000);
-        }
-        
+        setShowSuccessModal(true);
         setFormData(getInitialFormData());
         setErrors({});
       } else {
@@ -201,8 +194,8 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } catch (error: any) {
-      console.error('❌ Error submitting application:', error);
-      setSubmitError('Error submitting application. Please try again.');
+      console.error('❌ Error:', error);
+      setSubmitError('Network error. Please check your connection and try again.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setIsSubmitting(false);
@@ -271,7 +264,7 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
           {/* Back Button */}
           <div className="mb-6">
             <Link
-              href={`/jobs/${jobId}`}
+              href={`/jobs/${jobSlug}`}
               className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors duration-200"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -290,32 +283,6 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
               </p>
             </div>
           </div>
-
-          {/* Inline Success Message */}
-          {showSuccessMessage && !useModal && (
-            <div className="bg-green-50 border-2 border-green-200 rounded-lg p-6 mb-6 animate-slide-down">
-              <div className="flex items-start">
-                <CheckCircle className="w-6 h-6 text-green-600 mr-3 flex-shrink-0 mt-0.5" />
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-green-900 mb-2">
-                    Application Submitted Successfully!
-                  </h3>
-                  <p className="text-green-700 text-sm mb-3">
-                    Thank you for applying for <strong>{jobTitle}</strong>. We've received your application and will review it shortly.
-                  </p>
-                  <p className="text-green-600 text-xs">
-                    We'll contact you via email within 3-5 business days if your profile matches our requirements.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setShowSuccessMessage(false)}
-                  className="text-green-600 hover:text-green-800 ml-3"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-          )}
 
           {/* Error Message */}
           {submitError && (
@@ -679,7 +646,7 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
                     name="resume"
                     onChange={handleFileChange}
                     disabled={isSubmitting}
-                    accept={fileUploadConfig.allowedTypes.join(',')}
+                    accept=".pdf,.doc,.docx"
                     className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 disabled:opacity-50 disabled:cursor-not-allowed ${
                       errors.resume ? 'border-red-500' : 'border-gray-300'
                     }`}
@@ -688,6 +655,9 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
                     Accepted formats: PDF, DOC, DOCX (Max 5MB)
                   </p>
                   {errors.resume && <p className="text-red-500 text-xs mt-1">{errors.resume}</p>}
+                  {formData.resume && (
+                    <p className="text-sm text-green-600 mt-2">✓ Selected: {formData.resume.name}</p>
+                  )}
                 </div>
                 
                 <div>
@@ -796,7 +766,7 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
                 
                 <div className="flex flex-col sm:flex-row gap-4 pt-4">
                   <Link
-                    href={`/jobs/${jobId}`}
+                    href={`/jobs/${jobSlug}`}
                     className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors duration-200 text-center"
                   >
                     Cancel
@@ -826,7 +796,6 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
         </div>
       </div>
 
-      {/* CSS for animations */}
       <style jsx>{`
         @keyframes scale-in {
           from {
@@ -838,21 +807,8 @@ export default function JobApplicationPage({ jobTitle, jobId }: JobApplicationPa
             transform: scale(1);
           }
         }
-        @keyframes slide-down {
-          from {
-            opacity: 0;
-            transform: translateY(-20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
         .animate-scale-in {
           animation: scale-in 0.3s ease-out;
-        }
-        .animate-slide-down {
-          animation: slide-down 0.4s ease-out;
         }
       `}</style>
     </>
