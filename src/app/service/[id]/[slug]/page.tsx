@@ -1,8 +1,5 @@
 import { legacyModernizationData } from "@/utils/dummy/legacyModernizationData";
 
-
-
-
 //import Breadcrumb from "@/components/DynamicPage/sections/Breadcrumb";
 import Hero from "@/components/DynamicPage/sections/Hero";
 import Overview from "@/components/DynamicPage/sections/Overview";
@@ -11,10 +8,10 @@ import ServiceFeatures from "@/components/DynamicPage/sections/ServiceFeatures";
 import ProcessFlow from "@/components/DynamicPage/sections/ProcessFlow";
 import GuideSection from "@/components/DynamicPage/sections/GuideSection";
 import CaseStudiesCarousel from "@/components/DynamicPage/sections/CaseStudiesCarousel";
-import InquiryForm from "@/components/DynamicPage/sections/InquiryForm";
 import FAQ from "@/components/DynamicPage/sections/FAQ";
 import RelatedBlogs from "@/components/DynamicPage/sections/RelatedBlogs";
 import CallToAction from "@/components/DynamicPage/sections/CallToAction";
+import UnifiedInquiryForm from "@/components/UIComponent/shared/UnifiedContactForm";
 
 const LegacyModernizationPage = () => {
   const data = legacyModernizationData;
@@ -22,7 +19,6 @@ const LegacyModernizationPage = () => {
   return (
     <>
       <div className="min-h-screen bg-white">
-        
         <Hero data={data.hero} />
         <Overview data={data.overview} />
         <TechnologyGrid data={data.technologies} title="Technologies We Use" />
@@ -35,9 +31,10 @@ const LegacyModernizationPage = () => {
         <CaseStudiesCarousel data={data.caseStudies} title="Success Stories" />
         <FAQ data={data.faq} title="FAQ" />
         <RelatedBlogs data={data.relatedBlogs} title="Related Articles" />
-        <InquiryForm
-          consultant={data.consultant}
-          serviceTitle={data.hero.title}
+        <UnifiedInquiryForm
+          contactInfo={data.consultant}
+          pageType="service"
+          pageTitle={data.hero.title}
         />
         <CallToAction data={data.cta} />
       </div>
