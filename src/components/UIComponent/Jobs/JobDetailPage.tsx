@@ -74,7 +74,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
             <div className="flex-1">
               {/* ✅ Enhanced title sizes for better readability */}
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4 md:mb-6 leading-tight">
-                {data.title}
+                {data?.title}
               </h1>
 
               {/* ✅ Clean badges - Location, Type, Mode */}
@@ -82,23 +82,23 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
                 {/* Location, Employment Type, Work Mode - All in one line */}
                 <div className="flex items-center flex-wrap gap-2">
                   <span className="px-4 py-1.5 bg-gray-100 text-gray-700 rounded-lg text-sm md:text-base font-medium">
-                    {data.location}
+                    {data?.location}
                   </span>
 
                   <span className="px-4 py-1.5 bg-blue-100 text-blue-700 rounded-lg text-sm md:text-base font-medium">
-                    {data.employmentType}
+                    {data?.employmentType}
                   </span>
 
                   <span className="px-4 py-1.5 bg-green-100 text-green-700 rounded-lg text-sm md:text-base font-medium">
-                    {data.workMode}
+                    {data?.workMode}
                   </span>
                 </div>
 
                 {/* ✅ Salary Range - Enhanced for mobile */}
-                {(data.minSalary || data.maxSalary) && (
+                {(data?.minSalary || data?.maxSalary) && (
                   <p className="text-base md:text-lg font-semibold text-green-700 bg-green-50 px-4 py-2 md:py-2.5 rounded-md inline-block mt-2">
-                    ₹{data.minSalary?.toLocaleString()} - ₹
-                    {data.maxSalary?.toLocaleString()} per month
+                    ₹{data?.minSalary?.toLocaleString()} - ₹
+                    {data?.maxSalary?.toLocaleString()} per month
                   </p>
                 )}
               </div>
@@ -106,7 +106,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
 
             <div className="flex-shrink-0">
               <Link
-                href={`/jobs/${data.seoInfo.slug}/apply`}
+                href={`/jobs/${data?.seoInfo.slug}/apply`}
                 className="w-full md:w-auto px-6 md:px-10 py-3 md:py-4 bg-blue-600 text-white rounded-md font-medium text-base md:text-lg hover:bg-blue-700 transition-colors duration-200 block text-center"
               >
                 APPLY FOR THIS ROLE
@@ -118,20 +118,20 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
         {/* Job Content */}
         <div className="bg-white rounded-lg p-6 md:p-10 lg:p-12 shadow-sm border border-gray-100">
           {/* About Job Section */}
-          {hasValidContent(data.aboutJob) && (
+          {hasValidContent(data?.aboutJob) && (
             <section className="mb-10 md:mb-12">
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-4 md:mb-5">
                 About Us:
               </h2>
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
-                dangerouslySetInnerHTML={{ __html: decodeHtml(data.aboutJob!) }}
+                dangerouslySetInnerHTML={{ __html: decodeHtml(data?.aboutJob!) }}
               />
             </section>
           )}
 
           {/* About the Role Section */}
-          {hasValidContent(data.aboutRole) && (
+          {hasValidContent(data?.aboutRole) && (
             <section className="mb-10 md:mb-12">
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-4 md:mb-5">
                 About the Role:
@@ -139,14 +139,14 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data.aboutRole!),
+                  __html: decodeHtml(data?.aboutRole!),
                 }}
               />
             </section>
           )}
 
           {/* Key Responsibilities Section */}
-          {hasValidContent(data.jobResponsibilities) && (
+          {hasValidContent(data?.jobResponsibilities) && (
             <section className="mb-10 md:mb-12">
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-4 md:mb-5">
                 Key Responsibilities
@@ -154,14 +154,14 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data.jobResponsibilities!),
+                  __html: decodeHtml(data?.jobResponsibilities!),
                 }}
               />
             </section>
           )}
 
           {/* Qualifications Section */}
-          {hasValidContent(data.qualification) && (
+          {hasValidContent(data?.qualification) && (
             <section className="mb-10 md:mb-12">
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-4 md:mb-5">
                 Qualifications:
@@ -169,27 +169,27 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data.qualification!),
+                  __html: decodeHtml(data?.qualification!),
                 }}
               />
             </section>
           )}
 
           {/* Skills for Success Section */}
-          {hasValidContent(data.skills) && (
+          {hasValidContent(data?.skills) && (
             <section className="mb-10 md:mb-12">
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-4 md:mb-5">
                 Skills that will help you succeed in this role:
               </h2>
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
-                dangerouslySetInnerHTML={{ __html: decodeHtml(data.skills!) }}
+                dangerouslySetInnerHTML={{ __html: decodeHtml(data?.skills!) }}
               />
             </section>
           )}
 
           {/* Why Join Us Section */}
-          {hasValidContent(data.whyJoinUs) && (
+          {hasValidContent(data?.whyJoinUs) && (
             <section className="mb-10 md:mb-12">
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-4 md:mb-5">
                 Why join us:
@@ -197,14 +197,14 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data.whyJoinUs!),
+                  __html: decodeHtml(data?.whyJoinUs!),
                 }}
               />
             </section>
           )}
 
           {/* Compensation Section */}
-          {hasValidContent(data.compensation) && (
+          {hasValidContent(data?.compensation) && (
             <section className="mb-10 md:mb-12">
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-4 md:mb-5">
                 Compensation:
@@ -212,7 +212,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data.compensation!),
+                  __html: decodeHtml(data?.compensation!),
                 }}
               />
             </section>
@@ -221,7 +221,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
           {/* Bottom Apply Button */}
           <div className="flex justify-center pt-8 md:pt-10 border-t border-gray-200">
             <Link
-              href={`/jobs/${data.seoInfo.slug}/apply`}
+              href={`/jobs/${data?.seoInfo.slug}/apply`}
               className="px-6 md:px-10 py-3 md:py-4 bg-blue-600 text-white rounded-md font-medium text-base md:text-lg hover:bg-blue-700 transition-colors duration-200"
             >
               APPLY FOR THIS ROLE

@@ -20,7 +20,18 @@ export interface BlogPost {
 
 
 export interface BannerContent {
+  // technologiesData: TechnologyCategory[];
+  _id: string;
+  title: string;
+  bannerTitle: string;
+  bannerSubTitle: string;
+  bannerImage: string;
+  isActive: boolean;
+
+
   mainTitle: string;
   subTitle: string;
   backgroundImage: string;
+  blogPosts: BlogPost[];
+
 }

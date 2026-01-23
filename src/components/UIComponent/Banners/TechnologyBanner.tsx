@@ -12,7 +12,7 @@ const TechnologyBanner: React.FC<TechnologyBannerProps> = ({ data }) => {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src={data.backgroundImage}
+          src={data?.backgroundImage || ""}
           alt="Technology Banner"
           fill
           className="object-cover opacity-40"
@@ -25,10 +25,10 @@ const TechnologyBanner: React.FC<TechnologyBannerProps> = ({ data }) => {
         <div className="flex items-center min-h-[300px] md:min-h-[350px] lg:min-h-[400px] py-12 md:py-16 lg:py-20">
           <div className="w-full md:w-3/4 lg:w-2/3">
             <h1 className="text-white font-bold leading-tight mb-2 md:mb-3 text-3xl md:text-4xl lg:text-6xl">
-              {data.mainTitle}
+              {data?.bannerTitle}
             </h1>
             <h2 className="text-white font-bold leading-tight text-3xl md:text-4xl lg:text-6xl">
-              {data.subTitle}
+              {data?.bannerSubTitle}
             </h2>
           </div>
         </div>
