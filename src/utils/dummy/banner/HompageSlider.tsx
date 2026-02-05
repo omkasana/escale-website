@@ -9,7 +9,7 @@ export const homepageSlides: CarouselSlide[] = [
       "Designing, building systems, and deploying algorithms, data pipelines, and workflows that convert unstructured data into ready-to-use products.",
     buttonText: "Request AI Proposal",
     buttonLink: "/contact",
-    backgroundImage: "/images/ai-banner.webp",
+    backgroundImage: "/images/ai-banner.png",
     buttonStyle: "primary"
   },
   {
@@ -20,7 +20,7 @@ export const homepageSlides: CarouselSlide[] = [
       "Assisting businesses to leverage modernizing inventive solutions fueled by technology and software development outsourcing to augment the overall customer experience.",
     buttonText: "Talk to an Expert",
     buttonLink: "/contact",
-    backgroundImage: "/images/digital_transformation.webp",
+    backgroundImage: "/images/digital_transformation.png",
     buttonStyle: "primary"
   },
   {
@@ -42,7 +42,7 @@ export const homepageSlides: CarouselSlide[] = [
       "Building proactive defenses and antifragile businesses to defend against cyber threats and attacks.",
     buttonText: "Schedule Consultation",
     buttonLink: "/contact",
-    backgroundImage: "/images/cyber_security.webp",
+    backgroundImage: "/images/cyber_security.png",
     buttonStyle: "primary"
   },
   {

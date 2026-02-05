@@ -13,9 +13,17 @@ import WhoWeAreMenu from "@/components/UIComponent/Navbardropdown/WhoWeAremenu";
 import { serviceData } from "@/utils/dummy/navbar/ServiceMenu";
 import { industriesList } from "@/utils/dummy/navbar/DropdownIndustries";
 import { whoWeAreData as whoWeAreConfig } from "@/utils/dummy/navbar/DropdownWhoWeAre";
+import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
+import { NAVBAR } from "@/utils/constant/route";
+
+interface NavBarData {
+  services?: any;
+  [key: string]: any;
+}
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [navBarData, setNavbarData] = useState<NavBarData | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [mobileOpenDropdown, setMobileOpenDropdown] = useState<string | null>(
@@ -97,14 +105,31 @@ const Navbar = () => {
     setMobileServicesSubCategory(null);
   };
 
+
+  useEffect(() => {
+    const fetchNavbar = async () => {
+      try {
+        const res = await getRequest(NAVBAR.GET);
+        setNavbarData(res.data);
+      } catch (err) {
+
+      } finally {
+        // setLoading(false);
+      }
+    };
+    fetchNavbar();
+
+  }, []);
+
+
+
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-          isScrolled
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${isScrolled
             ? "bg-[rgba(15,23,42,0.95)] backdrop-blur-md"
             : "bg-[rgba(15,23,42,0.1)] backdrop-blur"
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
@@ -133,7 +158,7 @@ const Navbar = () => {
                       key={item.label}
                       className="relative"
                       onMouseEnter={() => handleNavItemMouseEnter(item.label)}
-                      onMouseLeave={() => {}}
+                      onMouseLeave={() => { }}
                     >
                       {item.href ? (
                         <Link
@@ -144,16 +169,14 @@ const Navbar = () => {
                         </Link>
                       ) : (
                         <button
-                          className={`flex items-center text-white hover:text-gray-300 px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-                            hoveredItem === item.label ? "text-white" : ""
-                          }`}
+                          className={`flex items-center text-white hover:text-gray-300 px-3 py-2 text-sm font-medium transition-colors duration-200 ${hoveredItem === item.label ? "text-white" : ""
+                            }`}
                         >
                           {item.label}
                           {item.hasDropdown && (
                             <ChevronDown
-                              className={`ml-1 h-4 w-4 transition-transform duration-200 ${
-                                hoveredItem === item.label ? "rotate-180" : ""
-                              }`}
+                              className={`ml-1 h-4 w-4 transition-transform duration-200 ${hoveredItem === item.label ? "rotate-180" : ""
+                                }`}
                             />
                           )}
                         </button>
@@ -239,20 +262,18 @@ const Navbar = () => {
                       <div>
                         <button
                           onClick={() => toggleMobileDropdown(item.label)}
-                          className={`flex items-center justify-between w-full px-4 py-3 text-base font-medium text-left border-b border-gray-100 transition-colors duration-200 ${
-                            mobileOpenDropdown === item.label
+                          className={`flex items-center justify-between w-full px-4 py-3 text-base font-medium text-left border-b border-gray-100 transition-colors duration-200 ${mobileOpenDropdown === item.label
                               ? "bg-[#dc2626] text-white"
                               : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-                          }`}
+                            }`}
                         >
                           {item.label}
                           {item.hasDropdown && (
                             <ChevronDown
-                              className={`h-5 w-5 transition-transform duration-200 ${
-                                mobileOpenDropdown === item.label
+                              className={`h-5 w-5 transition-transform duration-200 ${mobileOpenDropdown === item.label
                                   ? "rotate-180 text-white"
                                   : "text-gray-400"
-                              }`}
+                                }`}
                             />
                           )}
                         </button>
@@ -280,47 +301,46 @@ const Navbar = () => {
                                         {category.name}
                                       </span>
                                       <ChevronDown
-                                        className={`h-4 w-4 transition-transform duration-200 ${
-                                          mobileServicesSubCategory ===
-                                          category.name
+                                        className={`h-4 w-4 transition-transform duration-200 ${mobileServicesSubCategory ===
+                                            category.name
                                             ? "rotate-180"
                                             : ""
-                                        }`}
+                                          }`}
                                       />
                                     </button>
 
                                     {/* Services Sub-subcategories */}
                                     {mobileServicesSubCategory ===
                                       category.name && (
-                                      <div className="bg-gray-100">
-                                        {category.subCategories.map(
-                                          (subCategory) => (
-                                            <div
-                                              key={subCategory.name}
-                                              className="border-b border-gray-200 last:border-b-0"
-                                            >
-                                              <div className="px-8 py-2 text-xs font-medium text-gray-500 uppercase tracking-wide bg-gray-200">
-                                                {subCategory.name}
+                                        <div className="bg-gray-100">
+                                          {category.subCategories.map(
+                                            (subCategory) => (
+                                              <div
+                                                key={subCategory.name}
+                                                className="border-b border-gray-200 last:border-b-0"
+                                              >
+                                                <div className="px-8 py-2 text-xs font-medium text-gray-500 uppercase tracking-wide bg-gray-200">
+                                                  {subCategory.name}
+                                                </div>
+                                                {subCategory.microCategories?.map(
+                                                  (microCategory) => (
+                                                    <Link
+                                                      key={microCategory.name}
+                                                      href={microCategory.link}
+                                                      className="block px-10 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-colors duration-200"
+                                                      onClick={
+                                                        handleMobileLinkClick
+                                                      }
+                                                    >
+                                                      {microCategory.name}
+                                                    </Link>
+                                                  )
+                                                )}
                                               </div>
-                                              {subCategory.microCategories?.map(
-                                                (microCategory) => (
-                                                  <Link
-                                                    key={microCategory.name}
-                                                    href={microCategory.link}
-                                                    className="block px-10 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-colors duration-200"
-                                                    onClick={
-                                                      handleMobileLinkClick
-                                                    }
-                                                  >
-                                                    {microCategory.name}
-                                                  </Link>
-                                                )
-                                              )}
-                                            </div>
-                                          )
-                                        )}
-                                      </div>
-                                    )}
+                                            )
+                                          )}
+                                        </div>
+                                      )}
                                   </div>
                                 ))}
                               </div>
@@ -390,6 +410,7 @@ const Navbar = () => {
           onMouseLeave={handleDropdownClose}
         >
           <ServicesMenu
+            data={navBarData?.services}
             activeMenu={hoveredItem}
             onClose={handleDropdownClose}
           />

@@ -1,311 +1,298 @@
 "use client";
 
-import { serviceData } from "@/utils/dummy/navbar/ServiceMenu";
-import { useRef, useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { JSX, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Code,
+  Cloud,
+  Shield,
+  Cpu,
+  Database,
+  Users
+} from "lucide-react";
 import BottomPartDropdown from "./BottomPartDropdown";
 
+/* ---------------------------------- */
+/* ICON MAP */
+/* ---------------------------------- */
+
+const iconMap: Record<string, JSX.Element> = {
+  "Build & Secure": <Shield size={18} />,
+  "Top 1% Talent": <Users size={18} />,
+  "Industry Compliances": <Shield size={18} />,
+  "Digital Transformation": <Cpu size={18} />,
+  "Product Engineering": <Code size={18} />,
+  "Cloud & Devops": <Cloud size={18} />,
+  "Data & AI": <Database size={18} />
+};
+
+const getIcon = (title: string) =>
+  iconMap[title] || <Code size={18} />;
+
+/* ---------------------------------- */
+/* TYPES */
+/* ---------------------------------- */
+
+export interface ServiceNode {
+  _id: string;
+  title: string;
+  description?: string;
+  slug?: string;
+  children?: ServiceNode[];
+}
+
+/* ---------------------------------- */
+/* COMPONENT */
+/* ---------------------------------- */
+
 const ServiceMenu = ({
+  data,
   activeMenu,
   onClose,
   isMobile = false
 }: {
+  data: ServiceNode[] | null;
   activeMenu: string | null;
   onClose: () => void;
   isMobile?: boolean;
 }) => {
-  const [activeMainCategory, setActiveMainCategory] = useState<string>("build-secure");
-  const [hoveredSubCategory, setHoveredSubCategory] = useState<string | null>(null);
-  const [hoveredMicroCategory, setHoveredMicroCategory] = useState<string | null>(null);
-  const [mobileView, setMobileView] = useState<"main" | "sub" | "micro">("main");
-  const [mobileHistory, setMobileHistory] = useState<string[]>([]);
-  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  /* ---------- SAFETY ---------- */
+  const serviceData: ServiceNode[] = Array.isArray(data) ? data : [];
+
+  /* ---------- STATE ---------- */
+  const [activeMainId, setActiveMainId] = useState<string | null>(null);
+  const [activeSubTitle, setActiveSubTitle] = useState<string | null>(null);
+
+  const [mobileView, setMobileView] =
+    useState<"main" | "sub" | "micro">("main");
+
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const activeCategory = serviceData.find(
-    (cat) => cat.id === activeMainCategory
-  );
+  /* ---------- INIT ---------- */
 
-  const activeSub = activeCategory?.subCategories.find(
-    (sub) => sub.name === hoveredSubCategory
-  );
+  useEffect(() => {
 
-  // Close menu when clicking outside (desktop only)
+    console.log("Service Data in Menu:", serviceData);
+    if (serviceData.length && !activeMainId) {
+      setActiveMainId(serviceData[0]._id);
+    }
+  }, [serviceData]);
+
+  const activeMain =
+    serviceData.find(c => c._id === activeMainId) || null;
+
+  const activeSub =
+    activeMain?.children?.find(
+      s => s.title === activeSubTitle
+    ) || null;
+
+  /* ---------- CLOSE ON OUTSIDE ---------- */
+
   useEffect(() => {
     if (isMobile) return;
-    
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+
+    const handler = (e: MouseEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) {
         onClose();
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [onClose, isMobile]);
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [isMobile, onClose]);
 
   if (activeMenu !== "Services") return null;
 
-  // Handle mouse entering the menu (desktop only)
-  const handleMouseEnter = () => {
-    if (isMobile) return;
-    
-    if (closeTimeoutRef.current) {
-      clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = null;
-    }
-  };
+  /* ======================================================
+     MOBILE
+  ====================================================== */
 
-  // Handle mouse leaving the menu with a delay (desktop only)
-  const handleMouseLeave = () => {
-    if (isMobile) return;
-    
-    closeTimeoutRef.current = setTimeout(() => {
-      onClose();
-    }, 300); // 300ms delay before closing
-  };
-
-  // Function to chunk micro categories into columns
-  const chunkMicroCategories = (items: any, itemsPerColumn: number = 5) => {
-    const chunks = [];
-    for (let i = 0; i < items.length; i += itemsPerColumn) {
-      chunks.push(items.slice(i, i + itemsPerColumn));
-    }
-    return chunks;
-  };
-
-  // Mobile navigation functions
-  const navigateToSub = (categoryId: string, subCategoryName: string) => {
-    setActiveMainCategory(categoryId);
-    setHoveredSubCategory(subCategoryName);
-    setMobileHistory([...mobileHistory, "main"]);
-    setMobileView("sub");
-  };
-
-  const navigateToMicro = () => {
-    setMobileHistory([...mobileHistory, "sub"]);
-    setMobileView("micro");
-  };
-
-  const navigateBack = () => {
-    const prevView = mobileHistory.pop();
-    setMobileHistory([...mobileHistory]);
-    
-    if (prevView === "main" || mobileHistory.length === 0) {
-      setMobileView("main");
-    } else if (prevView === "sub") {
-      setMobileView("sub");
-    }
-  };
-
-  // Mobile version
   if (isMobile) {
     return (
-      <div ref={menuRef} className="bg-white rounded-lg mt-2 overflow-hidden max-h-[80vh] overflow-y-auto">
-        <div className="sticky top-0 bg-slate-800 text-white flex items-center px-4 py-3 z-10">
+      <div className="fixed inset-0 bg-white z-50">
+
+        {/* Header */}
+        <div className="flex items-center p-4 border-b">
           {mobileView !== "main" && (
-            <button 
-              onClick={navigateBack}
-              className="mr-2 p-1 rounded-full hover:bg-slate-700"
+            <button
+              onClick={() =>
+                setMobileView(
+                  mobileView === "micro" ? "sub" : "main"
+                )
+              }
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft />
             </button>
           )}
-          <h3 className="font-medium">
-            {mobileView === "main" ? "Services" : 
-             mobileView === "sub" ? activeCategory?.name : 
-             hoveredSubCategory}
-          </h3>
-          <button 
-            onClick={onClose}
-            className="ml-auto p-1 rounded-full hover:bg-slate-700"
-          >
-            < X className="h-5 w-5" />
+
+          <h3 className="ml-3 font-semibold">Services</h3>
+
+          <button className="ml-auto" onClick={onClose}>
+            <X />
           </button>
         </div>
-        
+
+        {/* Main */}
         {mobileView === "main" && (
-          <div className="p-2">
-            {serviceData.map((category) => (
+          <div>
+            {serviceData.map(cat => (
               <div
-                key={category.id}
-                className="flex items-center justify-between p-3 border-b border-gray-100 last:border-b-0"
-                onClick={() => navigateToSub(category.id, category.subCategories[0]?.name)}
-              >
-                <div className="flex items-center">
-                  <span className="inline-block mr-3 text-lg">{category.icon}</span>
-                  <span className="text-gray-800 font-medium">{category.name}</span>
-                </div>
-                <ChevronRight className="h-4 w-4 text-gray-400" />
-              </div>
-            ))}
-          </div>
-        )}
-        
-        {mobileView === "sub" && (
-          <div className="p-2">
-            {activeCategory?.subCategories.map((subCategory) => (
-              <div
-                key={subCategory.name}
-                className="p-3 border-b border-gray-100 last:border-b-0"
+                key={cat._id}
+                className="p-4 border-b flex justify-between"
                 onClick={() => {
-                  setHoveredSubCategory(subCategory.name);
-                  navigateToMicro();
+                  setActiveMainId(cat._id);
+                  setMobileView("sub");
                 }}
               >
-                <div className="text-gray-800 font-medium mb-1">{subCategory.name}</div>
-                {subCategory.description && (
-                  <div className="text-gray-600 text-sm">{subCategory.description}</div>
-                )}
+                {cat.title}
+                <ChevronRight />
               </div>
             ))}
           </div>
         )}
-        
-        {mobileView === "micro" && activeSub?.microCategories && (
-          <div className="p-2">
-            <div className="text-xs text-gray-500 uppercase font-medium mb-3 px-2">
-              {hoveredSubCategory}
-            </div>
-            {activeSub.microCategories.map((microCategory) => (
-              <a
-                key={microCategory.name}
-                href={microCategory.link || "#"}
-                className="block p-3 border-b border-gray-100 last:border-b-0 hover:bg-gray-50"
-                onClick={(e) => {
-                  e.preventDefault();
-                  // Handle navigation
-                  onClose();
+
+        {/* Sub */}
+        {mobileView === "sub" && (
+          <div>
+            {activeMain?.children?.map(sub => (
+              <div
+                key={sub._id}
+                className="p-4 border-b flex justify-between"
+                onClick={() => {
+                  setActiveSubTitle(sub.title);
+                  setMobileView("micro");
                 }}
               >
-                <div className="text-gray-800 font-medium mb-1">{microCategory.name}</div>
-                <div className="text-gray-600 text-sm">{microCategory.description}</div>
-              </a>
+                {sub.title}
+                <ChevronRight />
+              </div>
             ))}
           </div>
         )}
+
+        {/* Micro */}
+        {mobileView === "micro" && (
+          <div>
+            {activeSub?.children?.map(micro => (
+              <Link
+                key={micro._id}
+                href={`/services/${micro.slug}`}
+                onClick={onClose}
+                className="block p-4 border-b"
+              >
+                {micro.title}
+              </Link>
+            ))}
+          </div>
+        )}
+
       </div>
     );
   }
 
-  // Desktop version (original code with minor improvements)
+  /* ======================================================
+     DESKTOP
+  ====================================================== */
+
   return (
     <div
       ref={menuRef}
       className="fixed left-0 top-[80px] w-full z-40 bg-white border-t border-gray-200 shadow-lg"
-      style={{ boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)" }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      style={{ boxShadow: "0 4px 20px rgba(0,0,0,0.1)" }}
     >
       <div className="max-w-[1336px] w-full mx-auto flex flex-col">
         <div className="flex min-h-[400px]">
-          {/* Left Sidebar */}
+
+          {/* LEFT – MAIN CATEGORIES */}
           <div className="relative max-w-[313px] w-full bg-[#fbf9f9] border-r border-gray-200 py-[34px] pr-[30px] pl-[59px]">
-            <div className="before:content-[''] before:absolute before:right-full before:top-0 before:w-screen before:h-full before:bg-[#fbf9f9]"></div>
-            <div className="block text-black/50 text-[12px] font-medium uppercase mb-4 font-['Inter',_sans-serif]">
-              SERVICES
-            </div>
-            <div className="bg-transparent list-none m-0 p-0">
-              {serviceData.map((category) => (
-                <li
-                  key={category.id}
-                  className={`flex mb-3.5 rounded-lg cursor-pointer transition-all duration-400 ease-in-out bg-white/50 border border-transparent text-[#667085] text-[15px] font-medium relative py-[16px] pr-[14px] pl-[21px] ${
-                    activeMainCategory === category.id
-                      ? "bg-white text-[#e02424] shadow-[0_4px_24px_rgba(0,0,0,0.05)] border-red-200"
-                      : ""
-                  }`}
+            {/* background stretch */}
+            <div className="before:content-[''] before:absolute before:right-full before:top-0 before:w-screen before:h-full before:bg-[#fbf9f9]" />
+
+            <p className="text-black/50 text-[16px] font-medium uppercase mb-4">
+              Services
+            </p>
+
+            <div className="space-y-3.5">
+              {serviceData.map(cat => (
+                <div
+                  key={cat._id}
                   onMouseEnter={() => {
-                    setActiveMainCategory(category.id);
-                    setHoveredSubCategory(null);
-                    setHoveredMicroCategory(null);
+                    setActiveMainId(cat._id);
+                    setActiveSubTitle(null);
                   }}
+                  className={`flex items-center gap-3 rounded-lg cursor-pointer
+                py-[16px] pr-[14px] pl-[21px] text-[16px] font-medium transition-all
+                ${activeMainId === cat._id
+                      ? "bg-white text-[#e02424] shadow-[0_4px_24px_rgba(0,0,0,0.05)] border border-red-200"
+                      : "bg-white/50 text-[#667085] hover:bg-white"
+                    }`}
                 >
-                  <div className="flex items-center w-full font-['Inter',_sans-serif]">
-                    <span className="inline-block mr-[13px] text-[16px]">
-                      {category.icon}
-                    </span>
-                    {category.name}
-                  </div>
-                </li>
+                  <span className="text-[16px]">{getIcon(cat.title)}</span>
+                  {cat.title}
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Right Section */}
+          {/* RIGHT SECTION */}
           <div className="flex bg-white w-[calc(100%-313px)]">
+
+            {/* SUB CATEGORIES */}
             <div className="max-w-[302px] w-full py-[34px] pt-4 border-r border-gray-200 bg-white">
-              <div className="block text-black/50 text-[12px] font-medium uppercase mb-4 pl-[21px] font-['Inter',_sans-serif]">
-                {activeMainCategory === "build-secure" && "BUILD & SECURE"}
-                {activeMainCategory === "top-talent" && "TOP 1% TALENT"}
-                {activeMainCategory === "industry-compliance" &&
-                  "INDUSTRY COMPLIANCE"}
-              </div>
-              <div className="block bg-white list-none m-0 p-0">
-                {activeCategory?.subCategories.map((subCategory) => (
-                  <li
-                    key={subCategory.name}
-                    className={`${
-                      hoveredSubCategory === subCategory.name
-                        ? "bg-gray-50 border-l-2 border-[#e02424]"
-                        : ""
+              <p className="text-black/50 text-[16px] font-medium uppercase mb-4 pl-[21px]">
+                {activeMain?.title}
+              </p>
+
+              {activeMain?.children?.map(sub => (
+                <div
+                  key={sub._id}
+                  onMouseEnter={() => setActiveSubTitle(sub.title)}
+                  className={`cursor-pointer border-b border-gray-200
+                ${activeSubTitle === sub.title
+                      ? "bg-gray-50 border-l-2 border-[#e02424]"
+                      : ""
                     }`}
-                    onMouseEnter={() => {
-                      setHoveredSubCategory(subCategory.name);
-                      setHoveredMicroCategory(null);
-                    }}
-                  >
-                    <a
-                      href="#"
-                      onClick={(e) => e.preventDefault()}
-                      className={`block text-[#667085] text-[14px] font-medium px-[21px] pt-3 pb-4 border-b border-gray-200 no-underline transition-colors duration-300 font-['Inter',_sans-serif] ${
-                        hoveredSubCategory === subCategory.name
-                          ? "text-[#e7313d] font-semibold"
-                          : "hover:text-[#e7313d]"
+                >
+                  <div
+                    className={`px-[21px] pt-3 pb-4 text-[16px] font-medium transition-colors
+                  ${activeSubTitle === sub.title
+                        ? "text-[#e7313d] font-semibold"
+                        : "text-[#667085] hover:text-[#e7313d]"
                       }`}
-                    >
-                      {subCategory.name}
-                    </a>
-                  </li>
-                ))}
-              </div>
+                  >
+                    {sub.title}
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Micro Categories */}
-            <div className="bg-white w-[calc(100%-302px)] py-4 px-4 min-h-[292px] block">
-              {activeSub?.microCategories ? (
+            {/* MICRO CATEGORIES */}
+            <div className="bg-white w-[calc(100%-302px)] py-4 px-4 min-h-[292px]">
+              {activeSub?.children ? (
                 <>
-                  <div className="block text-black/50 text-[12px] font-medium uppercase mb-4 font-['Inter',_sans-serif]">
-                    {hoveredSubCategory?.toUpperCase()}
-                  </div>
-                  <div className="relative z-[999] flex gap-6 list-none m-0 p-0">
-                    {chunkMicroCategories(activeSub.microCategories, 4).map((chunk, index) => (
-                      <div key={index} className="flex-1 min-w-0">
-                        {chunk.map((microCategory:any) => (
-                          <div
-                            key={microCategory.name}
-                            className="border-none mb-1.5 list-none"
-                            onMouseEnter={() =>
-                              setHoveredMicroCategory(microCategory.name)
-                            }
-                          >
-                            <a
-                              href={microCategory.link || "#"}
-                              className={`block text-[#101828] text-[16px] font-medium p-3 no-underline transition-all duration-300 rounded-lg ${
-                                hoveredMicroCategory === microCategory.name
-                                  ? "bg-[#f3f3f3] shadow-sm"
-                                  : "bg-transparent"
-                              } hover:bg-[#f3f3f3] font-['Inter',_sans-serif]`}
-                            >
-                              {microCategory.name}
-                              <p className="text-[#667085] text-[14px] leading-[1.43] mt-2 mb-0 font-['Inter',_sans-serif]">
-                                {microCategory.description}
+                  <p className="text-black/50 text-[12px] font-medium uppercase mb-4">
+                    {activeSubTitle}
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    {activeSub.children.map(micro => (
+                      <Link
+                        key={micro._id}
+                        href={`/services/${micro.slug}`}
+                        className="block rounded-lg p-3 transition-all hover:bg-[#f3f3f3]"
+                      >
+                        <p className="text-[#101828] text-[18px] font-medium">
+                          {micro.title}
+                        </p>
+                         <p className="text-[#667085] text-[16px] leading-[1.43] mt-2 mb-0 font-['Inter',_sans-serif]">
+                                {micro.description}
                               </p>
-                            </a>
-                          </div>
-                        ))}
-                      </div>
+
+                      </Link>
                     ))}
                   </div>
                 </>
@@ -320,13 +307,9 @@ const ServiceMenu = ({
           </div>
         </div>
 
-        
-         <BottomPartDropdown/>
+        <BottomPartDropdown />
       </div>
     </div>
-
-
-
 
   );
 };

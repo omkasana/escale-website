@@ -8,7 +8,7 @@ import { CarouselSlide } from "@/types/CarouselSlide";
       description: "Designing, building systems, and deploying algorithms, data pipelines, and workflows that convert unstructured data into ready-to-use products.",
       buttonText: "Request AI Proposal",
       buttonLink: "/ai-proposal",
-      backgroundImage: "/images/ai-banner.webp",
+      backgroundImage: "/images/ai-banner.png",
       buttonStyle: "primary"
     },
     {
@@ -18,7 +18,7 @@ import { CarouselSlide } from "@/types/CarouselSlide";
       description: "Assisting businesses to leverage modernizing inventive solutions fueled by technology and software development outsourcing to augment the overall customer experience.",
       buttonText: "Talk to an Expert",
       buttonLink: "/digital-transformation",
-      backgroundImage: "/images/digital_transformation.webp",
+      backgroundImage: "/images/digital_transformation.png",
       buttonStyle: "primary"
     },
     {
@@ -38,7 +38,7 @@ import { CarouselSlide } from "@/types/CarouselSlide";
       description: "Building proactive defenses and antifragile businesses to defend against cyber threats and attacks.",
       buttonText: "Schedule Consultation",
       buttonLink: "/cybersecurity",
-      backgroundImage: "/images/cyber_security.webp",
+      backgroundImage: "/images/cyber_security.png",
       buttonStyle: "primary"
     },
     {
