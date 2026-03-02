@@ -86,7 +86,7 @@ const GuideSection = ({ data, comparisonTables }: GuideSectionProps) => {
 
   return (
     <section className="py-16 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="  px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="mb-12">

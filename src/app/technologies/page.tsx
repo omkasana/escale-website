@@ -119,7 +119,7 @@ const TechnologyStackPage = () => {
         </div>
 
         {/* Main */}
-        <div className="flex max-w-7xl mx-auto">
+        <div className="flex ">
           {/* Sidebar */}
           <aside className="hidden md:block md:w-48 lg:w-52 flex-shrink-0 sticky top-32 self-start max-h-[calc(100vh-9rem)] overflow-y-auto bg-gradient-to-b from-blue-600 via-blue-800 to-blue-900 rounded-2xl my-5 ml-3 [&::-webkit-scrollbar]:w-[2px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-white/80 [&::-webkit-scrollbar-thumb]:rounded-full">
             <div className="py-3 px-2.5">

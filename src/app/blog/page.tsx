@@ -96,7 +96,7 @@ export default function BlogPage() {
       {/* ===== Blog Grid ===== */}
       {!loading && !error && (
         <section className="pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="px-4 sm:px-6">
             {blogData.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
                 {blogData.map((item: any) => (

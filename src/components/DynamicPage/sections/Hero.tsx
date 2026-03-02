@@ -53,7 +53,7 @@ const Hero = ({ data }: HeroProps) => {
 
       {/* ================= CONTENT ================= */}
       <div className="relative w-full px-6 lg:px-8 py-28">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="  grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
           {/* ================= LEFT SIDE ================= */}
           <div>

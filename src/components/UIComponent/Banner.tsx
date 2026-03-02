@@ -8,12 +8,14 @@ interface BannerProps {
   banners: CarouselSlide[];
   bottomTab?: boolean;
   height?: "full" | "half";
+  align?: "left" | "center" | "right";
 }
 
 const Banner: React.FC<BannerProps> = ({
   banners,
   bottomTab = true,
   height = "full",
+  align = "left",
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -57,6 +59,26 @@ const Banner: React.FC<BannerProps> = ({
     setProgress(0);
   };
 
+  /* ================= ALIGNMENT LOGIC ================= */
+
+  const alignmentClasses = {
+    left: {
+      wrapper: "justify-start text-left lg:pl-12",
+      maxWidth: "mr-auto text-left",
+      buttonWrap: "justify-start",
+    },
+    center: {
+      wrapper: "justify-center text-center",
+      maxWidth: "mx-auto text-center",
+      buttonWrap: "justify-center",
+    },
+    right: {
+      wrapper: "justify-end text-right lg:pr-12",
+      maxWidth: "ml-auto text-right",
+      buttonWrap: "justify-end",
+    },
+  };
+
   return (
     <section className={`relative w-full overflow-hidden ${computedHeight}`}>
       {banners.map((slide, index) => (
@@ -77,11 +99,14 @@ const Banner: React.FC<BannerProps> = ({
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#001f4d]/95 via-[#002b66]/85 to-[#003d99]/60" />
 
-          {/* Content */}
-          <div className="relative z-20 flex items-center h-full">
-            <div className="max-w-7xl mx-auto px-6 w-full">
-              <div className="max-w-3xl py-16 sm:py-20 md:py-0">
-
+          {/* ================= CONTENT ================= */}
+          <div
+            className={`relative z-20 flex items-center h-full ${alignmentClasses[align].wrapper}`}
+          >
+            <div className="px-6 sm:px-8 lg:px-12 w-full">
+              <div
+                className={`max-w-3xl py-16 sm:py-20 md:py-0 ${alignmentClasses[align].maxWidth}`}
+              >
                 {/* Subtitle */}
                 {slide.subtitle && (
                   <div className="mb-4 sm:mb-6">
@@ -92,7 +117,7 @@ const Banner: React.FC<BannerProps> = ({
                 )}
 
                 {/* Title */}
-                <h1 className="!text-white !text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.15] tracking-tight mb-4 sm:mb-6 drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)]">
+                <h1 className="!text-white text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.15] tracking-tight mb-4 sm:mb-6 drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)]">
                   {slide.title}
                 </h1>
 
@@ -102,7 +127,9 @@ const Banner: React.FC<BannerProps> = ({
                 </p>
 
                 {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div
+                  className={`flex flex-col sm:flex-row gap-4 ${alignmentClasses[align].buttonWrap}`}
+                >
                   {slide.buttonLink && (
                     <Link
                       href={slide.buttonLink}
@@ -111,13 +138,6 @@ const Banner: React.FC<BannerProps> = ({
                       {slide.buttonText}
                     </Link>
                   )}
-
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center justify-center px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl border border-white/40 text-white font-medium hover:border-accent hover:text-accent hover:bg-white/5 transition-all duration-300"
-                  >
-                    Explore Services
-                  </Link>
                 </div>
               </div>
             </div>
@@ -125,7 +145,7 @@ const Banner: React.FC<BannerProps> = ({
         </div>
       ))}
 
-      {/* Desktop Bottom Tabs */}
+      {/* ================= DESKTOP TABS ================= */}
       {bottomTab && height === "full" && (
         <div className="absolute bottom-0 left-0 right-0 z-30 hidden sm:block">
           <div className="flex bg-[#001f4d]/85 backdrop-blur-lg border-t border-white/10">
@@ -153,7 +173,7 @@ const Banner: React.FC<BannerProps> = ({
         </div>
       )}
 
-      {/* Mobile Dots */}
+      {/* ================= MOBILE DOTS ================= */}
       <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-3 sm:hidden z-30">
         {banners.map((_, index) => (
           <button

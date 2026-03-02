@@ -39,7 +39,7 @@ export const IndustriesMenu = ({
 
         
 
-          <div className="w-full pb-4 px-12 min-h-[450px] max-h-[600px] overflow-y-auto">
+          <div className="w-full pb-4 px-6 sm:px-8 lg:px-12min-h-[450px] max-h-[600px] overflow-y-auto">
 
             {/* Header */}
            

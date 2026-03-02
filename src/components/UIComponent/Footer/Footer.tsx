@@ -49,7 +49,7 @@ const Footer = () => {
   return (
     <footer className="bg-[#072a5e] text-gray-300">
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-14">
+      <div className="  px-6 sm:px-8 lg:px-12 py-12">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
 

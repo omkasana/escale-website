@@ -253,7 +253,7 @@ const Page = () => {
 
       {/* ================= BLOGS ================= */}
       <section className="py-24 bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-6 text-center">
+        <div className=" px-6 text-center">
           <h2 className="text-4xl font-semibold text-primary-800 mb-16">
             Thought Leadership
           </h2>

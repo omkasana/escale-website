@@ -14,8 +14,8 @@ const Awards = () => {
   const { sectionTitle, sectionDescription, awards } = awardsData;
 
   return (
-    <section className="min-h-screen flex items-center py-20 bg-primary-50">
-      <div className="max-w-7xl mx-auto px-6 w-full">
+    <section className="min-h-screen flex items-center py-12 bg-primary-50">
+      <div className="  px-6 w-full">
 
         {/* ================= HEADER ================= */}
         <div className="text-center mb-16">

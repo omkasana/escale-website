@@ -135,7 +135,7 @@ export default function CultureCarousel({ data }: Props) {
 
   return (
     <section className="relative py-24 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="  px-6">
 
         {/* HEADER */}
         <div className="text-center mb-16">

@@ -41,13 +41,13 @@ const IndustryExpertise = () => {
   const { sectionTitle, industries } = industryExpertiseData;
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-12 bg-white relative overflow-hidden">
 
       {/* Premium subtle background blur */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary-100 rounded-full blur-3xl opacity-30" />
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-30" />
 
-      <div className="relative px-6 lg:px-12 mx-auto">
+      <div className="relative px-12">
 
         {/* ================= HEADER ================= */}
         <div className="text-center mb-20">

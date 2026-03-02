@@ -30,7 +30,7 @@ const CaseStudiesCarousel = ({
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl"></div>
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl"></div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative   px-4 sm:px-6 lg:px-8">
 
         {/* ================= HEADER ================= */}
         <div className="text-center mb-16">

@@ -12,7 +12,7 @@ const Testimonials = () => {
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
 
   const {
     sectionTitle,
@@ -78,18 +78,18 @@ const Testimonials = () => {
   };
 
   /* ================= CURRENT ITEMS ================= */
-  
+
   const next = testimonials[(currentIndex + 1) % testimonials.length];
   const shuffledTestimonials = [...testimonials].sort(() => 0.5 - Math.random());
   const current = shuffledTestimonials[currentIndex];
 
   return (
-   <section className="py-24 bg-primary-900 relative overflow-hidden">
+    <section className="py-12 bg-primary-900 relative overflow-hidden">
 
-  {/* Subtle Accent Glow */}
-  <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/20 blur-[160px] rounded-full pointer-events-none" />
+      {/* Subtle Accent Glow */}
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/20 blur-[160px] rounded-full pointer-events-none" />
 
-  <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div className="relative px-12">
 
         {/* ================= HEADER ================= */}
         <div className="text-center mb-14 sm:mb-16">
@@ -182,49 +182,49 @@ const Testimonials = () => {
           </div>
 
           {/* ===== DESKTOP ===== */}
-<div className="hidden lg:grid grid-cols-3 xl:grid-cols-3 gap-8">
-  {shuffledTestimonials.slice(0, 3).map((testimonial) => (
-    <div
-      key={testimonial.id}
-      className="bg-white/80 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-500"
-    >
-      {/* Profile */}
-      <div className="flex items-center mb-6">
+          <div className="hidden lg:grid grid-cols-3 xl:grid-cols-3 gap-8">
+            {shuffledTestimonials.slice(0, 3).map((testimonial) => (
+              <div
+                key={testimonial.id}
+                className="bg-white/80 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-500"
+              >
+                {/* Profile */}
+                <div className="flex items-center mb-6">
 
-        {/* Avatar */}
-        <div className="relative w-14 h-14 rounded-full bg-primary-700 text-white flex items-center justify-center font-semibold text-lg mr-3">
-          {testimonial.useInitial
-            ? testimonial.name
-                .split(" ")
-                .map((n) => n[0])
-                .join("")
-            : testimonial.profileImage && (
-                <Image
-                  src={testimonial.profileImage}
-                  alt={testimonial.name}
-                  fill
-                  className="object-cover rounded-full"
-                />
-              )}
-        </div>
+                  {/* Avatar */}
+                  <div className="relative w-14 h-14 rounded-full bg-primary-700 text-white flex items-center justify-center font-semibold text-lg mr-3">
+                    {testimonial.useInitial
+                      ? testimonial.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")
+                      : testimonial.profileImage && (
+                        <Image
+                          src={testimonial.profileImage}
+                          alt={testimonial.name}
+                          fill
+                          className="object-cover rounded-full"
+                        />
+                      )}
+                  </div>
 
-        <div>
-          <h3 className="font-semibold text-primary-800 text-base">
-            {testimonial.name}
-          </h3>
-          <p className="text-secondary-500 text-sm">
-            {testimonial.role}
-          </p>
-        </div>
-      </div>
+                  <div>
+                    <h3 className="font-semibold text-primary-800 text-base">
+                      {testimonial.name}
+                    </h3>
+                    <p className="text-secondary-500 text-sm">
+                      {testimonial.role}
+                    </p>
+                  </div>
+                </div>
 
-      {/* Quote */}
-      <p className="text-secondary-600 text-sm leading-relaxed ">
-        {testimonial.testimonial}
-      </p>
-    </div>
-  ))}
-</div>
+                {/* Quote */}
+                <p className="text-secondary-600 text-sm leading-relaxed ">
+                  {testimonial.testimonial}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* ================= DOTS ================= */}
@@ -234,11 +234,10 @@ const Testimonials = () => {
               key={index}
               onClick={() => goToSlide(index)}
               disabled={isAnimating}
-              className={`transition-all duration-300 rounded-full ${
-                index === currentIndex
+              className={`transition-all duration-300 rounded-full ${index === currentIndex
                   ? "bg-accent w-6 h-3"
                   : "bg-secondary-300 hover:bg-secondary-400 w-3 h-3"
-              }`}
+                }`}
             />
           ))}
         </div>

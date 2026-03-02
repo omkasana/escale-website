@@ -8,12 +8,12 @@ const LatestInsights = () => {
   const { sectionTitle, sectionSubtitle, posts } = latestInsightsData;
 
   return (
-    <section className="relative py-20 md:py-24 lg:py-28 bg-gradient-to-b from-white via-primary-50/40 to-white overflow-hidden">
+    <section className="relative py-12 md:py-24 lg:py-28 bg-gradient-to-b from-white via-primary-50/40 to-white overflow-hidden">
 
       {/* Soft Top Transition */}
       <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-primary-50/30 to-transparent pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div className="relative px-12">
 
         {/* ================= HEADER ================= */}
         <div className="text-center mb-14 md:mb-16">

@@ -9,6 +9,7 @@ export const contactBanner: CarouselSlide[] = [
             "We are happy to be a part of your new beginning and excited about walking through this beautiful journey together!",
 
         backgroundImage: "/images/ai-banner.png",
-        buttonStyle: "primary"
+        buttonStyle: "primary",
+
     }
 ];

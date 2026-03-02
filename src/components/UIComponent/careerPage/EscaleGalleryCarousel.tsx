@@ -54,7 +54,7 @@ export default function EscaleGalleryCarousel({ data }: EscaleGalleryCarouselPro
 
       {/* Subtle Accent Glow */}
       <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="  px-6">
 
         {/* Title */}
         <div className="text-center mb-20">

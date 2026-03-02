@@ -14,12 +14,12 @@ const FeaturedEvents = () => {
   } = featuredEventsData;
 
   return (
-<section className="py-24 bg-primary-900 relative overflow-hidden">
+<section className="py-12 bg-primary-900 relative overflow-hidden">
 
   {/* Subtle Accent Glow */}
   <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/20 blur-[160px] rounded-full pointer-events-none" />
 
-  <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+  <div className="relative   px-12">
 
         {/* ================= HEADER ================= */}
         <div className="text-center mb-14 md:mb-16">

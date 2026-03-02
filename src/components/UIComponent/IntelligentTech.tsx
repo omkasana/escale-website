@@ -11,7 +11,7 @@ const IntelligentTech = () => {
     intelligentTechData;
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden">
+    <section className="relative px-6 sm:px-8 lg:px-12min-h-[100svh] overflow-hidden">
 
       {/* ================= VIDEO BACKGROUND ================= */}
       <div className="absolute inset-0 z-0">
@@ -33,8 +33,8 @@ const IntelligentTech = () => {
       </div>
 
       {/* ================= CONTENT ================= */}
-      <div className="relative z-10 flex items-center min-h-[100svh] py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 w-full">
+      <div className="relative z-10 flex items-center min-h-[100svh] py-12">
+        <div className="  px-5 sm:px-6 w-full">
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
 
