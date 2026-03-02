@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import WorkBanner from "@/components/UIComponent/Banners/WorkBanner";
 import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { WORK } from "@/utils/constant/route";
+import Link from "next/link";
 
 // Type definitions
 interface WorkSection {
@@ -168,12 +169,12 @@ export default async function WorkDetailPage({ params }: PageProps) {
               <p className="text-gray-500 text-sm mb-6">
                 Content for this project is currently unavailable.
               </p>
-              <a
+              <Link
                 href="/work"
                 className="inline-block px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
               >
                 Back to Work
-              </a>
+              </Link>
             </div>
           )
         )}

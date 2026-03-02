@@ -53,64 +53,73 @@ export default function JobCard({ job }: JobCardProps) {
   const hasDescription = hasValidContent(job.description);
   
   return (
-    <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-200">
-      
-      {/* Department/Category Badge */}
-      {(job.department || job.category) && (
-        <div className="mb-3">
-          <span className="inline-block px-3 py-1 bg-purple-50 text-blue-700 text-xs font-semibold rounded-full">
-            {job.department || job.category}
-          </span>
-        </div>
-      )}
+  <article className="group bg-white border border-gray-200 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
 
-      {/* Job Title */}
-      <h2 className="text-xl md:text-2xl font-bold text-black mb-4 leading-tight">
-        {job.title}
-      </h2>
-
-      {/* Tags */}
-      <div className="flex flex-wrap gap-2 mb-4">
-        <span className="px-3 py-1.5 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
-           {job.location}
-        </span>
-        <span className="px-3 py-1.5 bg-blue-50 text-blue-700 text-sm font-medium rounded-full">
-          {job.employmentType}
-        </span>
-        <span className="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-full">
-           {job.workMode}
+    {/* Department Badge */}
+    {(job.department || job.category) && (
+      <div className="mb-4">
+        <span className="inline-block px-3 py-1 bg-accent/10 text-accent text-xs font-semibold rounded-full">
+          {job.department || job.category}
         </span>
       </div>
+    )}
 
-      {/* ✅ Description - Directly decoded and rendered */}
-      {hasDescription ? (
-        <div 
-          className="text-gray-600 leading-relaxed mb-6 line-clamp-3"
-          dangerouslySetInnerHTML={{ __html: truncateHTML(job.description!, 200) }}
-        />
-      ) : (
-        <p className="text-gray-500 italic mb-6">
-          Click below to view full job details and requirements.
-        </p>
-      )}
+    {/* Title */}
+    <h2 className="text-xl md:text-2xl font-semibold text-primary-800 mb-4 leading-snug group-hover:text-accent transition-colors duration-300">
+      {job.title}
+    </h2>
 
-      {/* See Position Button */}
-      <div className="flex justify-end">
-        <Link
-          href={`/jobs/${job.seoInfo.slug}`}
-          className="inline-flex items-center px-6 py-3 bg-black text-white rounded-full text-sm font-medium hover:bg-gray-800 transition-colors duration-200"
-        >
-          See position details
-          <svg 
-            className="ml-2 w-4 h-4" 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </Link>
-      </div>
+    {/* Meta Tags */}
+    <div className="flex flex-wrap gap-3 mb-5">
+      <span className="px-3 py-1.5 bg-gray-100 text-gray-700 text-sm rounded-full">
+        {job.location}
+      </span>
+
+      <span className="px-3 py-1.5 bg-blue-50 text-blue-700 text-sm rounded-full">
+        {job.employmentType}
+      </span>
+
+      <span className="px-3 py-1.5 bg-green-50 text-green-700 text-sm rounded-full">
+        {job.workMode}
+      </span>
     </div>
-  );
+
+    {/* Description */}
+    {hasDescription ? (
+      <div
+        className="text-gray-600 leading-relaxed mb-6 line-clamp-3"
+        dangerouslySetInnerHTML={{
+          __html: truncateHTML(job.description!, 220),
+        }}
+      />
+    ) : (
+      <p className="text-gray-500 italic mb-6">
+        Click below to view full job details and requirements.
+      </p>
+    )}
+
+    {/* CTA */}
+    <div className="flex justify-end">
+      <Link
+        href={`/jobs/${job.seoInfo.slug}`}
+        className="inline-flex items-center px-6 py-3 border border-primary-800 text-primary-800 rounded-xl text-sm font-medium hover:bg-primary-800 hover:text-white transition-all duration-300"
+      >
+        View Details
+        <svg
+          className="ml-2 w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </Link>
+    </div>
+  </article>
+);
 }

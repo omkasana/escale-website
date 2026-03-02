@@ -1,35 +1,39 @@
 // src/components/contact/ContactInfo.tsx
 
-import { MapPin, Phone, Mail } from 'lucide-react';
-import { ContactInfo, ContactInfoProps } from '@/types/contact-us/contact';
-
+import { MapPin, Phone, Mail } from "lucide-react";
+import { ContactInfoProps } from "@/types/contact-us/contact";
 
 const ContactInfoSection: React.FC<ContactInfoProps> = ({ data }) => {
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="h-full flex flex-col justify-center space-y-10">
+
       {/* Address */}
-      <div className="flex items-start gap-3 sm:gap-4">
-        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-          <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+      <div className="group flex items-start gap-5 transition-all duration-300 hover:-translate-y-1">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-700 to-primary-900 flex items-center justify-center shadow-md group-hover:shadow-lg transition">
+          <MapPin className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h4 className=" font-bold text-gray-900 mb-2">Address:</h4>
-          <p className="text-sm sm:text-base text-blue-600 font-medium">
+          <h4 className="text-lg font-semibold text-primary-800 mb-2">
+            Office Address
+          </h4>
+          <p className="text-gray-600 leading-relaxed">
             {data.address.full}
           </p>
         </div>
       </div>
 
       {/* Phone */}
-      <div className="flex items-start gap-3 sm:gap-4">
-        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-          <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+      <div className="group flex items-start gap-5 transition-all duration-300 hover:-translate-y-1">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-accent-600 flex items-center justify-center shadow-md group-hover:shadow-lg transition">
+          <Phone className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Phone Number:</h3>
-          <a 
+          <h4 className="text-lg font-semibold text-primary-800 mb-2">
+            Phone Number
+          </h4>
+          <a
             href={`tel:${data.phone.primary}`}
-            className="text-sm sm:text-base text-blue-600 font-medium hover:underline"
+            className="text-gray-600 hover:text-accent transition font-medium"
           >
             {data.phone.display}
           </a>
@@ -37,20 +41,23 @@ const ContactInfoSection: React.FC<ContactInfoProps> = ({ data }) => {
       </div>
 
       {/* Email */}
-      <div className="flex items-start gap-3 sm:gap-4">
-        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-          <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+      <div className="group flex items-start gap-5 transition-all duration-300 hover:-translate-y-1">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary-700 to-secondary-900 flex items-center justify-center shadow-md group-hover:shadow-lg transition">
+          <Mail className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Email ID:</h3>
-          <a 
+          <h4 className="text-lg font-semibold text-primary-800 mb-2">
+            Email Address
+          </h4>
+          <a
             href={`mailto:${data.email.primary}`}
-            className="text-sm sm:text-base text-blue-600 font-medium hover:underline break-all"
+            className="text-gray-600 hover:text-accent transition break-all font-medium"
           >
             {data.email.primary}
           </a>
         </div>
       </div>
+
     </div>
   );
 };

@@ -102,83 +102,88 @@ function JobsPageContent({ positions }: { positions: JobPosition[] }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20 md:pt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12">
-        
-        {/* Page Header */}
-        <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black mb-4">
-            We have {totalActiveJobs} open position{totalActiveJobs !== 1 ? 's' : ''} now!
-          </h1>
+  <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+
+      {/* ===== PAGE HEADER ===== */}
+      <div className="text-center mb-14">
+        <div className="flex justify-center mb-5">
+          <div className="h-[3px] w-16 bg-accent rounded-full" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 md:gap-10 lg:gap-12">
-          
-          {/* Sidebar */}
-          <div className="md:col-span-1 lg:col-span-1">
-            <div className="md:sticky md:top-24">
-              <JobsFilterSidebar
-                departments={departments}
-                departmentCounts={departmentCounts}
-                totalJobs={totalActiveJobs}
-                filters={filters}
-                onFilterChange={handleFilterChange}
-              />
-            </div>
-          </div>
+        <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-primary-800 leading-tight">
+          {totalActiveJobs} Open Position{totalActiveJobs !== 1 ? "s" : ""}
+        </h1>
 
-          {/* Main Content */}
-          <div className="md:col-span-2 lg:col-span-3">
-            
-            {/* Results Count */}
-            <div className="mb-6">
-              <p className="text-lg font-medium text-gray-900">
-                {filteredJobs.length} position{filteredJobs.length !== 1 ? 's' : ''} found
+        <p className="text-gray-600 mt-4 max-w-2xl mx-auto text-base md:text-lg">
+          Explore opportunities to grow your career and build impactful digital solutions with our team.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
+
+        {/* ===== SIDEBAR ===== */}
+        <aside className="lg:col-span-1">
+          <div className="lg:sticky lg:top-28 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+            <JobsFilterSidebar
+              departments={departments}
+              departmentCounts={departmentCounts}
+              totalJobs={totalActiveJobs}
+              filters={filters}
+              onFilterChange={handleFilterChange}
+            />
+          </div>
+        </aside>
+
+        {/* ===== JOB LISTINGS ===== */}
+        <main className="lg:col-span-3">
+
+          {/* Results */}
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p className="text-gray-800 font-medium">
+              {filteredJobs.length} result{filteredJobs.length !== 1 ? "s" : ""} found
+            </p>
+
+            {filters.searchQuery && (
+              <p className="text-sm text-gray-500">
+                Showing results for "<span className="font-medium">{filters.searchQuery}</span>"
               </p>
-              {filters.searchQuery && (
-                <p className="text-sm text-gray-600">
-                  Showing results for "{filters.searchQuery}"
-                </p>
-              )}
-            </div>
-
-            {/* Job Listings */}
-            <div className="space-y-6">
-              {filteredJobs.length > 0 ? (
-                filteredJobs.map((job) => (
-                  <JobCard key={job._id} job={job} />
-                ))
-              ) : (
-                <div className="text-center py-12">
-                  <div className="max-w-md mx-auto">
-                    <div className="mb-4">
-                      <svg className="mx-auto w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                      </svg>
-                    </div>
-                    <h3 className="text-lg font-medium text-gray-900 mb-2">
-                      No positions found
-                    </h3>
-                    <p className="text-gray-600 mb-4">
-                      Try browsing all positions or contact us directly.
-                    </p>
-                    <button
-                      onClick={() => handleFilterChange({
-                        department: null,
-                        searchQuery: ''
-                      })}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                    >
-                      Show All Positions
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
+            )}
           </div>
-        </div>
+
+          {/* Jobs */}
+          <div className="space-y-8">
+            {filteredJobs.length > 0 ? (
+              filteredJobs.map((job) => (
+                <JobCard key={job._id} job={job} />
+              ))
+            ) : (
+              <div className="text-center py-20 bg-white border border-gray-200 rounded-2xl shadow-sm">
+                <h3 className="text-xl font-semibold text-gray-800 mb-3">
+                  No positions found
+                </h3>
+                <p className="text-gray-500 mb-6">
+                  Try adjusting your filters or browse all open roles.
+                </p>
+
+                <button
+                  onClick={() =>
+                    handleFilterChange({
+                      department: null,
+                      searchQuery: "",
+                    })
+                  }
+                  className="px-6 py-3 bg-accent text-black rounded-xl font-medium hover:opacity-90 transition"
+                >
+                  Show All Positions
+                </button>
+              </div>
+            )}
+          </div>
+
+        </main>
       </div>
     </div>
-  );
+  </div>
+);
 }

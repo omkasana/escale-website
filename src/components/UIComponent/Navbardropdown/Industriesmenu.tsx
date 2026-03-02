@@ -1,72 +1,89 @@
 "use client";
 
 import { useState } from "react";
-import { industriesList } from "@/utils/dummy/navbar/DropdownIndustries";
 import BottomPartDropdown from "./BottomPartDropdown";
+import { IndustryNode } from "@/types/industry/industries";
 
 const ITEMS_PER_COLUMN = 5;
 
 export const IndustriesMenu = ({
+  data,
   activeMenu,
-  onClose
+  onClose,
+  isMobile
 }: {
-  activeMenu: string | null,
-  onClose: () => void
+  data: IndustryNode[] | null;
+  activeMenu: string | null;
+  onClose: () => void;
+  isMobile?: boolean;
 }) => {
   const [activeIndustry, setActiveIndustry] = useState<string | null>(null);
 
-  // Organize into columns for a nice grid layout
-  const columns = [];
-  for (let i = 0; i < industriesList.length; i += ITEMS_PER_COLUMN) {
-    columns.push(industriesList.slice(i, i + ITEMS_PER_COLUMN));
+  const columns: IndustryNode[][] = [];
+
+  if (data && data.length > 0) {
+    for (let i = 0; i < data.length; i += ITEMS_PER_COLUMN) {
+      columns.push(data.slice(i, i + ITEMS_PER_COLUMN));
+    }
   }
 
   if (activeMenu !== "Industries") return null;
 
   return (
     <div
-      className="fixed left-0 top-[80px] w-full z-40 bg-white border-t border-gray-200 shadow-lg"
-      style={{boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'}}
-      onMouseEnter={() => {}}
+      className="fixed left-0 top-[80px] w-full z-40 
+      bg-white border-t border-primary-100 shadow-xl flex flex-col"
       onMouseLeave={onClose}
     >
-      <div className="max-w-[1336px] w-full mx-auto flex flex-col">
-        <div className="flex min-h-[400px]">
-          <div className="w-full bg-white py-[40px] px-[30px] pl-[60px] min-h-[410px] max-h-[410px] overflow-y-auto overscroll-contain">
-            <div className="text-gray-500 text-xs uppercase font-medium font-sans block mb-[18px]">INDUSTRIES</div>
-            <div className="flex w-full gap-10">
+      
+
+        
+
+          <div className="w-full pb-4 px-12 min-h-[450px] max-h-[600px] overflow-y-auto">
+
+            {/* Header */}
+           
+
+            {/* Grid */}
+            <div className="flex w-full gap-12 mt-8">
+
               {columns.map((col, colIdx) => (
-                <div className="flex flex-col flex-1 gap-4" key={colIdx}>
-                  {col.map((item) => (
+                <div className="flex flex-col flex-1 gap-6" key={colIdx}>
+                  {col?.map((item) => (
                     <div
-                      key={item.title}
-                      className={`p-3 rounded-lg cursor-pointer transition-colors duration-200 ${
-                        activeIndustry === item.title ? "bg-gray-100" : ""
-                      }`}
-                      onMouseEnter={() => setActiveIndustry(item.title)}
+                      key={item.name}
+                      className={`group p-4 rounded-xl border border-transparent transition-all duration-300 cursor-pointer
+                        ${
+                          activeIndustry === item.name
+                            ? "bg-primary-50 border-accent shadow-sm"
+                            : "hover:bg-primary-50 hover:border-primary-100"
+                        }`}
+                      onMouseEnter={() => setActiveIndustry(item.name)}
                       onMouseLeave={() => setActiveIndustry(null)}
                     >
                       <a
-                        href={item.link ?? "#"}
-                        className="text-lg font-semibold text-black block no-underline mb-1"
-                        tabIndex={0}
+                        href={`/industries/${item.seoInfo?.slug ?? "#"}`}
+                        className="block no-underline"
                       >
-                        {item.title}
+                        <div className="text-primary-700 text-lg font-semibold mb-2 group-hover:text-primary-600 transition">
+                          {item.name}
+                        </div>
+
+                        <div className="text-secondary-500 text-sm leading-relaxed group-hover:text-secondary-600 transition">
+                          {item.description}
+                        </div>
                       </a>
-                      <div className="text-gray-500 text-base leading-snug break-words mb-0 mr-2.5">
-                        {item.description}
-                      </div>
                     </div>
                   ))}
                 </div>
               ))}
+
             </div>
           </div>
-        </div>
+        
+
+        <BottomPartDropdown />
       
-    
-       <BottomPartDropdown/>
-      </div>
     </div>
   );
 };

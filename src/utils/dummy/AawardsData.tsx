@@ -14,7 +14,10 @@ export const awardsData: AwardsData = {
       link: "/awards/clutch",
       logoComponent: (
         <div className="text-center">
-          <div className="text-5xl font-bold text-white tracking-wider">
+          <div className="flex items-center justify-center text-white text-3xl font-bold">
+            <span className="bg-white text-blue-600 px-2 py-1 rounded-lg mr-3 text-lg font-black">
+              C
+            </span>
             Clutch
           </div>
         </div>
@@ -48,14 +51,15 @@ export const awardsData: AwardsData = {
       textColor: "#ffffff",
       link: "/awards/business-connect",
       logoComponent: (
-        <div className="text-center text-white">
-          <div className="text-3xl font-bold mb-1">BC</div>
-          <div className="text-xl font-bold">Business</div>
-          <div className="text-xl font-bold">Connect</div>
-          <div className="text-xs mt-2 opacity-90 font-medium">
-            INSPIRING BUSINESS COMMUNITY
+        <div className="text-center">
+          <div className="flex items-center justify-center text-white text-3xl font-bold">
+            <span className="bg-white text-blue-600 px-2 py-1 rounded-lg mr-3 text-lg font-black">
+              BC
+            </span>
+            BUSINESS COMMUNITY
           </div>
         </div>
+        
       )
     }
   ]

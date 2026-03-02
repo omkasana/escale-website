@@ -2,6 +2,7 @@ export interface Testimonial {
   id: number;
   name: string;
   role: string;
+  useInitial?: boolean;
   company: string;
   companyLogo: string;
   profileImage: string;
@@ -13,6 +14,7 @@ export interface Testimonial {
 export interface TestimonialsData {
   sectionTitle: string;
   sectionDescription: string;
+  
   viewAllText: string;
   viewAllLink: string;
   testimonials: Testimonial[];

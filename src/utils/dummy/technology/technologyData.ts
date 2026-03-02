@@ -251,5 +251,12 @@ export const technologyCategories: TechnologyCategory[] = [
 export const technologyBannerData: BannerContent = {
   mainTitle: "Arsenal of Technologies",
   subTitle: "We Empower Businesses With",
-  backgroundImage: "/images/technologies/technologies_banner.jpg"
+  backgroundImage: "/images/technologies/technologies_banner.jpg",
+  _id: "",
+  title: "",
+  bannerTitle: "",
+  bannerSubTitle: "",
+  bannerImage: "",
+  isActive: false,
+  blogPosts: []
 };

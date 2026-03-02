@@ -3,65 +3,84 @@
 import Link from "next/link";
 import { awardsData } from "@/utils/dummy/AawardsData";
 
+const cardStyles = [
+  "bg-gradient-to-br from-[#7F1D1D] to-[#B91C1C]",   // deep red
+  "bg-gradient-to-br from-[#065F46] to-[#10B981]",   // emerald green
+  "bg-gradient-to-br from-[#4C1D95] to-[#7C3AED]",   // royal purple
+  "bg-gradient-to-br from-[#9A3412] to-[#F97316]",   // burnt orange
+  "bg-gradient-to-br from-[#92400E] to-[#F59E0B]"    // golden amber
+];
 const Awards = () => {
   const { sectionTitle, sectionDescription, awards } = awardsData;
 
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+    <section className="min-h-screen flex items-center py-20 bg-primary-50">
+      <div className="max-w-7xl mx-auto px-6 w-full">
+
+        {/* ================= HEADER ================= */}
+        <div className="text-center mb-16">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-primary-800 mb-5">
             {sectionTitle}
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+
+          <p className="text-base text-secondary-600 max-w-2xl mx-auto leading-relaxed">
             {sectionDescription}
           </p>
+
+          <div className="mt-6 flex justify-center">
+            <div className="h-[2px] w-14 bg-accent rounded-full" />
+          </div>
         </div>
 
-        {/* Awards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {awards.map((award) => (
-            <Link
-              key={award.id}
-              href={award.link}
-              className="block group"
-            >
-              <div 
-                className="rounded-2xl p-8 h-80 flex flex-col justify-between transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-2xl cursor-pointer"
-                style={{ backgroundColor: award.backgroundColor }}
+        {/* ================= CARDS ================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          {awards.map((award, index) => (
+            <Link key={award.id} href={award.link} className="group">
+              <div
+                className={`relative rounded-2xl p-8 h-[340px] flex flex-col justify-between text-white transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl ${cardStyles[index % cardStyles.length]}`}
               >
-                {/* Logo Section */}
+                {/* Soft radial glow */}
+                <div className="absolute -top-10 -right-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-500" />
+
+                {/* LOGO */}
                 <div className="flex-1 flex items-center justify-center">
-                  {award.logoComponent}
+                  <div className="opacity-90 group-hover:scale-105 transition duration-300">
+                    {award.logoComponent}
+                  </div>
                 </div>
 
-                {/* Award Details */}
-                <div className="mt-8">
-                  {/* Trophy and Title */}
-                  <div className="flex items-start mb-3">
-                    <span className="text-lg mr-2 mt-1">🏆</span>
-                    <h3 className="text-white font-bold text-lg leading-tight">
+                {/* CONTENT */}
+                <div>
+
+                  <div className="flex items-start gap-2 mb-4">
+                    <span className="text-lg">🏆</span>
+
+                    {/* TITLE – STRICT 2 LINES */}
+                    <h3 className="text-lg !text-white font-medium leading-snug line-clamp-2 min-h-[48px]">
                       {award.title}
                     </h3>
                   </div>
 
-                  {/* Years */}
-                  <div className="flex gap-3">
-                    {award.years.map((year, index) => (
+                  {/* YEARS */}
+                  <div className="flex flex-wrap gap-2 items-center align-middle center">
+                    {award.years.map((year, idx) => (
                       <span
-                        key={index}
-                        className="text-blue-200 text-sm font-semibold bg-white/10 px-2 py-1 rounded-full"
+                        key={idx}
+                        className="text-xs font-medium bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm"
                       >
                         {year}
                       </span>
                     ))}
                   </div>
+
                 </div>
               </div>
             </Link>
           ))}
+
         </div>
+
       </div>
     </section>
   );

@@ -1,114 +1,179 @@
-import { HeroData } from '@/types/microCategory';
-import Link from 'next/link';
-import { ArrowRight, Play, CheckCircle } from 'lucide-react';
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, Play, CheckCircle } from "lucide-react";
+import ContactForm from "@/components/new/UIComponent/ContactForm";
+import { hashStringToNumber } from "@/utils/function";
+
 
 interface HeroProps {
-  data: HeroData;
+  data: any;
+}
+
+function getAvatarsFromSlug(slug: string, count = 5) {
+  const hash = hashStringToNumber(slug);
+  const avatars = [];
+
+  for (let i = 0; i < count; i++) {
+    const gender = (hash + i) % 2 === 0 ? "men" : "women";
+    const id = (hash + i * 7) % 99;
+    avatars.push({ gender, id: id === 0 ? 1 : id });
+  }
+
+  return avatars;
 }
 
 const Hero = ({ data }: HeroProps) => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      
-      {/* Animated Background Elements */}
+    <section className="
+      relative min-h-screen w-full flex items-center overflow-hidden
+      bg-gradient-to-br from-primary-900 via-secondary-900 to-primary-800
+    ">
+
+      {/* ================= BACKGROUND ================= */}
       <div className="absolute inset-0">
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-red-600/20 via-purple-600/10 to-blue-600/20"></div>
-        
-        {/* Floating Shapes */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-500"></div>
-        
-        {/* Grid Pattern */}
-        <div 
-          className="absolute inset-0 opacity-20" 
+
+        {/* Brand Glow */}
+        <div className="absolute top-20 left-10 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-primary-400/10 rounded-full blur-3xl animate-pulse delay-500 -translate-x-1/2 -translate-y-1/2"></div>
+
+        {/* Subtle Grid */}
+        <div
+          className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
+            backgroundImage: `
+              linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)
+            `,
+            backgroundSize: "60px 60px",
           }}
-        ></div>
+        />
       </div>
-      
-      {/* Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center">
-          
-          {/* Badge */}
-          <div className="inline-flex items-center px-4 py-2 bg-red-600/20 border border-red-400/30 rounded-full text-red-300 font-semibold text-sm mb-8 backdrop-blur-sm">
-            <span className="w-2 h-2 bg-red-400 rounded-full mr-3 animate-pulse"></span>
-            {data.subtitle}
-            <CheckCircle className="w-4 h-4 ml-2" />
-          </div>
-          
-          {/* Main Title */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-8 leading-tight">
-            <span className="bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
-              {data.title}
-            </span>
-          </h1>
-          
-          {/* Description */}
-          <p className="text-xl md:text-2xl lg:text-3xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-12">
-            {data.description}
-          </p>
-          
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
-            <Link
-              href={data.ctaLink}
-              className="group inline-flex items-center px-10 py-5 bg-red-600 text-white font-bold text-xl rounded-2xl hover:bg-red-700 transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-red-500/25"
-            >
-              {data.ctaText}
-              <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
-            </Link>
-            
-            <button className="group inline-flex items-center px-10 py-5 bg-transparent border-2 border-white/30 text-white font-bold text-xl rounded-2xl hover:bg-white/10 hover:border-white/50 transition-all duration-300 backdrop-blur-sm">
-              <Play className="mr-3 w-6 h-6" />
-              Watch Demo
-            </button>
-          </div>
-          
-          {/* Trust Indicators */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-gray-400">
-            <div className="flex items-center">
-              <div className="flex -space-x-2 mr-4">
-                {[1,2,3,4,5].map((i) => (
-                  <div key={i} className="w-10 h-10 bg-gray-600 rounded-full border-2 border-slate-800"></div>
-                ))}
-              </div>
-              <div>
-                <div className="text-white font-semibold">300+ Happy Clients</div>
-                <div className="text-sm">Trusted Worldwide</div>
-              </div>
+
+      {/* ================= CONTENT ================= */}
+      <div className="relative w-full px-6 lg:px-8 py-28">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+          {/* ================= LEFT SIDE ================= */}
+          <div>
+
+            {/* Badge */}
+            <div className="
+              inline-flex items-center px-5 py-2
+              bg-accent/10 border border-accent/30
+              rounded-full text-accent font-semibold text-sm
+              backdrop-blur-md mb-8
+            ">
+              <span className="w-2 h-2 bg-accent rounded-full mr-3 animate-pulse"></span>
+              {data?.subtitle}
+              <CheckCircle className="w-4 h-4 ml-2" />
             </div>
-            
-            <div className="flex items-center">
-              <div className="text-3xl font-bold text-yellow-400 mr-2">4.9</div>
-              <div>
-                <div className="flex text-yellow-400 mb-1">★★★★★</div>
-                <div className="text-sm">Average Rating</div>
-              </div>
+
+            {/* Heading */}
+            <h1 className="
+              text-4xl md:text-6xl lg:text-7xl
+              font-bold mb-8 leading-tight
+              bg-gradient-to-r from-white via-accent-200 to-white
+              bg-clip-text !text-transparent
+            ">
+              {data?.title}
+            </h1>
+
+            {/* Description */}
+            <p className="
+              text-xl md:text-2xl text-secondary-300
+              max-w-2xl leading-relaxed mb-12
+            ">
+              {data?.description}
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-6 mb-14">
+
+              <Link
+                href={data?.ctaLink || "#"}
+                className="
+                  group inline-flex items-center
+                  px-10 py-5 rounded-2xl
+                  bg-primary-600 text-white
+                  font-bold text-lg
+                  shadow-[0_15px_40px_rgba(0,87,216,0.4)]
+                  hover:bg-primary-700 hover:-translate-y-1
+                  transition-all duration-300
+                "
+              >
+                {data?.ctaText || "Get in Touch"}
+                <ArrowRight className="ml-3 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+
+              <button
+                className="
+                  group inline-flex items-center
+                  px-10 py-5 rounded-2xl
+                  border border-white/20
+                  text-white font-bold text-lg
+                  backdrop-blur-md
+                  hover:bg-white/10
+                  transition-all duration-300
+                "
+              >
+                <Play className="mr-3 w-5 h-5 text-accent" />
+                Watch Demo
+              </button>
             </div>
+
+            {/* Trust Section */}
+            <div className="flex flex-col sm:flex-row gap-12 text-secondary-400">
+
+              <div className="flex items-center">
+                <div className="flex -space-x-2 mr-4">
+                  {getAvatarsFromSlug(data?.seoInfo?.slug || "").map((avatar, index) => (
+                    <img
+                      key={index}
+                      src={`https://randomuser.me/api/portraits/${avatar.gender}/${avatar.id}.jpg`}
+                      alt="Happy client"
+                      className="w-10 h-10 rounded-full border-2 border-secondary-800 object-cover"
+                    />
+                  ))}
+                </div>
+
+                <div>
+                  <div className="text-white font-semibold">
+                    {data?.happyClientCount || 300}+ Happy Clients
+                  </div>
+                  <div className="text-sm">Trusted Worldwide</div>
+                </div>
+              </div>
+
+              <div className="flex items-center">
+                <div className="text-3xl font-bold text-accent mr-2">
+                  {data?.rating || 4.9}
+                </div>
+                <div>
+                  <div className="flex text-accent mb-1">★★★★★</div>
+                  <div className="text-sm">Average Rating</div>
+                </div>
+              </div>
+
+            </div>
+
           </div>
+
+          {/* ================= RIGHT SIDE ================= */}
+          <div className="relative">
+            
+              <ContactForm
+                pageType="service"
+                pageTitle={data?.title}
+                theme="dark"
+              />
+            
+          </div>
+
         </div>
       </div>
-      
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-        <div className="animate-bounce">
-          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Bottom Wave */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 120" className="w-full h-20 fill-white">
-          <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
-        </svg>
-      </div>
+
     </section>
   );
 };

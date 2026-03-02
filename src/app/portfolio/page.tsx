@@ -90,8 +90,8 @@ const Page = () => {
     const selectedCategory = categories[active];
 
     return portfolioData.filter((item) =>
-      item.portfolioCategory.some(
-        (cat) => cat.toLowerCase() === selectedCategory.toLowerCase()
+      item.portfolioCategory?.some(
+        (cat) => cat.toLowerCase() === selectedCategory?.toLowerCase()
       )
     );
   };

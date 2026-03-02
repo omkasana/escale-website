@@ -1,4 +1,3 @@
-// components/UIComponent/BlogCard/index.tsx
 import React from "react";
 import Image from "next/image";
 
@@ -20,36 +19,45 @@ const BlogCard: React.FC<BlogCardProps> = ({ blog, excerpt }) => {
   const coverImage = blog.coverImage || blog.image;
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer">
-      {/* ✅ Always show image container */}
-      <div className="relative h-48 w-full bg-gradient-to-br from-purple-100 to-blue-100">
+    <div className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+
+      {/* Image */}
+      <div className="relative h-52 w-full bg-gray-100">
         {coverImage && (
           <Image
             src={coverImage}
             alt={blog.title}
             fill
-            className="object-cover"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            priority={false}
           />
         )}
       </div>
 
       {/* Content */}
-      <div className="p-6">
-        <h3 className="text-xl font-semibold text-gray-900 mb-3 line-clamp-2">
-          {blog.title}
-        </h3>
+      <div className="p-6 flex flex-col h-full">
 
-        <p className="text-gray-600 text-sm line-clamp-3 mb-4">
+        <h2 className="text-lg md:text-xl font-semibold text-primary-800 mb-3 line-clamp-2 group-hover:text-accent transition">
+          {blog.title}
+        </h2>
+
+        <p className="text-gray-600 text-sm line-clamp-3 mb-6 flex-grow">
           {excerpt || "Read more..."}
         </p>
 
-        <div className="flex items-center justify-between text-sm text-gray-500">
-          {blog.author && <span>{blog.author}</span>}
+        <div className="flex items-center justify-between text-xs text-gray-500 mt-auto">
+          {blog.author && (
+            <span className="font-medium">{blog.author}</span>
+          )}
+
           {blog.createdAt && (
-            <span>{new Date(blog.createdAt).toLocaleDateString()}</span>
+            <time dateTime={blog.createdAt}>
+              {new Date(blog.createdAt).toLocaleDateString()}
+            </time>
           )}
         </div>
+
       </div>
     </div>
   );

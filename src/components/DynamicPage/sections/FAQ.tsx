@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { FAQItem } from '@/types/microCategory';
+import { CheckCircle } from 'lucide-react';
 
 interface FAQProps {
   data: FAQItem[];
@@ -12,17 +13,21 @@ const FAQ = ({ data, title = "Frequently Asked Questions" }: FAQProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-16 lg:py-20 bg-white">
+    <section className="py-12 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+        <div className="mb-12 text-center">
+          
+         <div className="inline-flex items-center px-6 py-3 bg-primary-50 border border-primary-200 rounded-full text-primary-700 font-semibold text-sm mb-8">
+            <CheckCircle className="w-5 h-5 mr-2" />
             {title}
-          </h2>
-          <p className="text-xl text-gray-600 max-w-4xl">
-            Get answers to common questions about our services and processes
+          </div>
+          
+          <p className="text-lg md:text-xl text-secondary-600 max-w-3xl mx-auto leading-relaxed">
+            Find answers to the most common questions about our services and processes.
           </p>
+
         </div>
         
         {/* FAQ Container with border and styling like your first component */}

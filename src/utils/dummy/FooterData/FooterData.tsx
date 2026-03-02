@@ -6,16 +6,16 @@ export const footerData: FooterData = {
       id: "services",
       title: "Services",
       links: [
-        { id: "frontend", title: "Front-end Development", url: "/service/frontend" },
-        { id: "web-app", title: "Web Application Development", url: "/service/web-application" },
-        { id: "mvp", title: "MVP Development", url: "/service/mvp" },
-        { id: "modernization", title: "Application Modernization", url: "/service/modernization" },
-        { id: "ux-ui", title: "UX/UI Development and Design", url: "/service/ux-ui" },
-        { id: "webix", title: "Webix Customization", url: "/service/webix" },
-        { id: "dhtmlx", title: "DHTMLX Customization", url: "/service/dhtmlx" },
-        { id: "dedicated-team", title: "Dedicated Developers Team", url: "/service/dedicated-team" },
-        { id: "startup-dev", title: "Software Development for Startups", url: "/service/startups" },
-        { id: "devops", title: "DevOps Services", url: "/service/devops" }
+        { id: "frontend", title: "Front-end Development", url: "/services/frontend-development" },
+        { id: "web-app", title: "Web Application Development", url: "/services/web-application-development" },
+        { id: "mvp", title: "MVP Development", url: "/services/mvp-development" },
+        { id: "modernization", title: "Application Modernization", url: "/services/application-modernization" },
+        { id: "ux-ui", title: "UX/UI Design & Development", url: "/services/ux-ui-design" },
+        { id: "webix", title: "Webix Customization", url: "/services/webix-customization" },
+        { id: "dhtmlx", title: "DHTMLX Customization", url: "/services/dhtmlx-customization" },
+        { id: "dedicated-team", title: "Dedicated Development Team", url: "/services/dedicated-development-team" },
+        { id: "startup-dev", title: "Software Development for Startups", url: "/services/startup-development" },
+        { id: "devops", title: "DevOps Services", url: "/services/devops" }
       ]
     },
     {
@@ -23,13 +23,13 @@ export const footerData: FooterData = {
       title: "Industries",
       links: [
         { id: "enterprise", title: "Enterprise", url: "/industries/enterprise" },
-        { id: "logistics", title: "Logistics", url: "/industries/logistics" },
+        { id: "logistics", title: "Logistics & Transportation", url: "/industries/logistics" },
         { id: "construction", title: "Construction", url: "/industries/construction" },
-        { id: "edtech", title: "EdTech", url: "/industries/edtech" },
-        { id: "energy", title: "Energy & Utilities", url: "/industries/energy" },
+        { id: "edtech", title: "Education & EdTech", url: "/industries/education" },
+        { id: "energy", title: "Energy & Utilities", url: "/industries/energy-utilities" },
         { id: "manufacturing", title: "Manufacturing", url: "/industries/manufacturing" },
         { id: "healthcare", title: "Healthcare", url: "/industries/healthcare" },
-        { id: "real-estate", title: "Real Estate", url: "/industries/real-estate" }
+        { id: "real-estate", title: "Real Estate & PropTech", url: "/industries/real-estate" }
       ]
     },
     {
@@ -39,56 +39,78 @@ export const footerData: FooterData = {
         { id: "erp", title: "ERP Systems", url: "/solutions/erp" },
         { id: "crm", title: "CRM Systems", url: "/solutions/crm" },
         { id: "project-mgmt", title: "Project Management Systems", url: "/solutions/project-management" },
-        { id: "booking", title: "Booking & Scheduling Systems", url: "/solutions/booking" },
+        { id: "booking", title: "Booking & Scheduling Systems", url: "/solutions/booking-scheduling" },
         { id: "data-viz", title: "Data Visualization Dashboards", url: "/solutions/data-visualization" },
         { id: "gps-tracking", title: "GPS Tracking Software", url: "/solutions/gps-tracking" },
         { id: "elearning", title: "eLearning Systems", url: "/solutions/elearning" },
-        { id: "hrm", title: "HRM/HRIS", url: "/solutions/hrm" },
-        { id: "wms", title: "WMS/WIMS", url: "/solutions/wms" }
-      ]
-    },
-    {
-      id: "our-expertise",
-      title: "Our Expertise",
-      links: [
-        { id: "tech-stack", title: "Tech Stack", url: "/technologies" },
-        { id: "services", title: "Services", url: "/service" },
-        { id: "", title: "", url: "" }
+        { id: "hrm", title: "HRM / HRIS", url: "/solutions/hrm-hris" },
+        { id: "wms", title: "WMS / WIMS", url: "/solutions/wms-wims" }
       ]
     },
     {
       id: "about-us",
       title: "About Us",
       links: [
-        { id: "how-we-work", title: "How We Work", url: "/about-us/how-we-work" },
+        {id:"about-us", title: "About Us", url: "/about-us" },
+        { id: "contact", title: "Contact Us", url: "/contact" },
+        { id: "privacy-policy", title: "Privacy Policy", url: "/privacy-policy" },
+        {id:"careers", title: "Careers", url: "/careers"},
         { id: "blog", title: "Blog", url: "/blog" },
-        { id: "faq", title: "FAQ", url: "/faq" }
+        { id: "faq", title: "FAQ", url: "/faq" },
+        
+        
       ]
     }
   ],
-  
+
   socialMedia: [
-    { id: "facebook", name: "Facebook", url: "https://facebook.com/", icon: "facebook" },
-    { id: "twitter", name: "Twitter", url: "https://twitter.com/", icon: "twitter" },
-    { id: "linkedin", name: "LinkedIn", url: "https://linkedin.com/company/", icon: "linkedin" },
-    { id: "instagram", name: "Instagram", url: "https://instagram.com/", icon: "instagram" },
-    { id: "medium", name: "Medium", url: "https://medium.com/", icon: "medium" },
-    { id: "pinterest", name: "Pinterest", url: "https://pinterest.com/", icon: "pinterest" },
-    { id: "youtube", name: "YouTube", url: "https://youtube.com/", icon: "youtube" }
+    {
+      id: "facebook",
+      name: "Facebook",
+      url: "https://www.facebook.com/escalesolutions",
+      icon: "facebook"
+    },
+    {
+      id: "twitter",
+      name: "Twitter (X)",
+      url: "https://twitter.com/escalesolutions",
+      icon: "twitter"
+    },
+    {
+      id: "linkedin",
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/company/escalesolutions",
+      icon: "linkedin"
+    },
+    {
+      id: "instagram",
+      name: "Instagram",
+      url: "https://www.instagram.com/escalesolutions",
+      icon: "instagram"
+    },
+    {
+      id: "youtube",
+      name: "YouTube",
+      url: "https://www.youtube.com/@escalesolutions",
+      icon: "youtube"
+    }
   ],
-  
-  freeConsultationText: "Free Consultation",
+
+  freeConsultationText: "Get Free Consultation",
   freeConsultationUrl: "/contact",
-  contactEmail: " contact@escalesolutions.com",
-  
+
+  contactEmail: "contact@escalesolutions.com",
+
   rating: {
-    company: "Escale Solutions",
+    company: "Escale Innovative Solutions",
     score: 5,
     reviewsCount: 75,
     reviewsUrl: "/reviews"
   },
-  
-  copyright: "© 2025 Escale Innovative Solutions . All rights reserved.",
+
+  copyright:
+    "© 2025 Escale Innovative Solutions. All rights reserved.",
+
   privacyPolicyUrl: "/privacy-policy",
-  websiteUrl: "escalesolutions.com"
+  websiteUrl: "https://www.escalesolutions.com"
 };

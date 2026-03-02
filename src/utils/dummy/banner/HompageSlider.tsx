@@ -3,66 +3,66 @@ import { CarouselSlide } from "@/types/CarouselSlide";
 export const homepageSlides: CarouselSlide[] = [
   {
     id: 1,
-    title: "Transform Your Business with Intelligent AI Solutions",
-    subtitle: "AI-first Approach",
+    title: "Build Smarter Systems with Enterprise-Grade Artificial Intelligence",
+    subtitle: "AI Engineering",
     description:
-      "Designing, building systems, and deploying algorithms, data pipelines, and workflows that convert unstructured data into ready-to-use products.",
-    buttonText: "Request AI Proposal",
+      "From strategy to deployment, we design AI-powered architectures, intelligent automation pipelines, and scalable machine learning systems that turn complex data into measurable business impact.",
+    buttonText: "Start Your AI Journey",
     buttonLink: "/contact",
     backgroundImage: "/images/ai-banner.png",
     buttonStyle: "primary"
   },
   {
     id: 2,
-    title: "Unlock New Opportunities with Digital Transformation services",
+    title: "Reimagine Operations Through Intelligent Digital Transformation",
     subtitle: "Digital Transformation",
     description:
-      "Assisting businesses to leverage modernizing inventive solutions fueled by technology and software development outsourcing to augment the overall customer experience.",
-    buttonText: "Talk to an Expert",
+      "Modernize your business with cloud-native platforms, intelligent workflows, and seamless system integrations that elevate customer experience and accelerate innovation.",
+    buttonText: "Transform Your Business",
     buttonLink: "/contact",
     backgroundImage: "/images/digital_transformation.png",
     buttonStyle: "primary"
   },
   {
     id: 3,
-    title: "Future-Proof Your Business with Legacy Software Modernization",
+    title: "Modernize Legacy Systems into Future-Ready Intelligent Platforms",
     subtitle: "Software Modernization",
     description:
-      "Deriving full cloud value and outcomes with agile migration and strategic planning while transferring existing legacy systems to fuel innovations and increase resilience.",
-    buttonText: "Request Quote",
+      "Refactor, re-architect, and migrate legacy applications into scalable, secure, and AI-ready ecosystems built for performance, resilience, and growth.",
+    buttonText: "Modernize Now",
     buttonLink: "/contact",
     backgroundImage: "/images/Software_modernization.webp",
     buttonStyle: "primary"
   },
   {
     id: 4,
-    title: "Safeguard Your Business with Robust Cybersecurity Solutions",
-    subtitle: "Cyber Security",
+    title: "Defend Your Digital Ecosystem with Proactive Cyber Intelligence",
+    subtitle: "Cybersecurity",
     description:
-      "Building proactive defenses and antifragile businesses to defend against cyber threats and attacks.",
-    buttonText: "Schedule Consultation",
+      "Implement advanced threat detection, AI-driven monitoring, and zero-trust architectures to secure infrastructure, applications, and critical business data.",
+    buttonText: "Secure Your Systems",
     buttonLink: "/contact",
     backgroundImage: "/images/cyber_security.png",
     buttonStyle: "primary"
   },
   {
     id: 5,
-    title: "Scale Your Infrastructure with Cloud Computing",
-    subtitle: "Cloud Computing",
+    title: "Scale Confidently with Intelligent Cloud Infrastructure",
+    subtitle: "Cloud Engineering",
     description:
-      "Migrate to secure, scalable cloud solutions that reduce costs and improve operational efficiency.",
-    buttonText: "Explore Cloud",
+      "Design and deploy high-performance, secure, and cost-optimized cloud environments that empower innovation while ensuring operational agility.",
+    buttonText: "Move to the Cloud",
     buttonLink: "/contact",
     backgroundImage: "/images/data_and_Cloud.webp",
-    buttonStyle: "secondary"
+    buttonStyle: "primary"
   },
   {
     id: 6,
-    title: "Accelerate Success with Powerful Data Analytics",
-    subtitle: "Data Analytics",
+    title: "Turn Data into Competitive Advantage with Advanced Analytics",
+    subtitle: "Data & Analytics",
     description:
-      "Maximizing data value and business outcomes with intelligent analytics, strategic insights, and seamless integration while enhancing decision-making agility.",
-    buttonText: "Contact Data Experts",
+      "Unlock predictive insights, real-time intelligence, and data-driven strategies through scalable analytics frameworks and AI-powered decision systems.",
+    buttonText: "Unlock Data Value",
     buttonLink: "/contact",
     backgroundImage: "/images/data_analytics.webp",
     buttonStyle: "primary"

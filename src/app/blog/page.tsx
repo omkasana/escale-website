@@ -1,35 +1,29 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { homepageSlides } from "@/utils/dummy/banner/HompageSlider";
 import Banner from "@/components/UIComponent/Banner";
 import BlogCard from "@/components/UIComponent/BlogCard";
 import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { BLOG } from "@/utils/constant/route";
+import { blogPageSlides } from "@/utils/dummy/banner/blogPageSlider";
 
-// Utility function to decode HTML
-const decodeHtml = (html: string): string => {
-  return html
-    .replace(/\\u003C/g, '<')
-    .replace(/\\u003E/g, '>')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
+const decodeHtml = (html: string): string =>
+  html
+    .replace(/\\u003C/g, "<")
+    .replace(/\\u003E/g, ">")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#039;/g, "'")
-    .replace(/&amp;/g, '&');
-};
+    .replace(/&amp;/g, "&");
 
-// Strip HTML tags and get plain text
-const stripHtmlTags = (html: string): string => {
-  const decoded = decodeHtml(html);
-  return decoded.replace(/<[^>]*>/g, '').trim();
-};
+const stripHtmlTags = (html: string): string =>
+  decodeHtml(html).replace(/<[^>]*>/g, "").trim();
 
-// Get excerpt from HTML content
-const getExcerpt = (html: string, maxLength: number = 150): string => {
-  const plainText = stripHtmlTags(html);
-  if (plainText.length <= maxLength) return plainText;
-  return plainText.substring(0, maxLength).trim() + '...';
+const getExcerpt = (html: string, maxLength: number = 160): string => {
+  const plain = stripHtmlTags(html);
+  if (plain.length <= maxLength) return plain;
+  return plain.substring(0, maxLength).trim() + "...";
 };
 
 export default function BlogPage() {
@@ -42,15 +36,13 @@ export default function BlogPage() {
       try {
         setLoading(true);
         const response = await getRequest(BLOG.GET_ALL);
-
         if (response.status === "success") {
           setBlogData(response.data);
         } else {
-          setError("Failed to fetch blogs");
+          setError("Failed to fetch blogs.");
         }
       } catch (err: any) {
-        console.error("Error fetching blogs:", err);
-        setError(err.message || "Something went wrong");
+        setError(err.message || "Something went wrong.");
       } finally {
         setLoading(false);
       }
@@ -60,59 +52,75 @@ export default function BlogPage() {
   }, []);
 
   return (
-    <div className="mx-auto">
-      <Banner banners={homepageSlides} height="half" />
+    <div className="bg-gradient-to-b from-white to-gray-50">
+      <Banner banners={blogPageSlides} height="half" />
 
-      <div className="mt-20 text-center">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          Insights and Innovations
-        </h1>
-        <p className="text-lg text-gray-600">
-          Latest articles and updates from our team
-        </p>
-      </div>
+      {/* ===== Page Heading Section ===== */}
+      <section className="py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+          <div className="flex justify-center mb-6">
+            <div className="h-[3px] w-16 bg-accent rounded-full" />
+          </div>
 
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-primary-800 mb-6">
+            Insights & Innovation
+          </h1>
+
+          <p className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto">
+            Explore expert insights, enterprise strategies, and technology deep-dives from our engineering and leadership teams.
+          </p>
+        </div>
+      </section>
+
+      {/* ===== Loading State ===== */}
       {loading && (
-        <div className="flex justify-center items-center py-20">
-          <div className="inline-block animate-spin rounded-full h-16 w-16 border-b-2 border-purple-600"></div>
-          <p className="text-gray-600 text-lg ml-4">Loading blogs...</p>
+        <div className="flex flex-col items-center justify-center py-20">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent"></div>
+          <p className="text-gray-600 mt-4">Loading articles...</p>
         </div>
       )}
 
+      {/* ===== Error State ===== */}
       {error && !loading && (
         <div className="text-center py-20">
-          <p className="text-red-600 text-xl mb-4">{error}</p>
+          <p className="text-red-600 text-lg mb-6">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
+            className="px-6 py-3 bg-primary-800 text-white rounded-xl hover:bg-primary-900 transition"
           >
             Try Again
           </button>
         </div>
       )}
 
+      {/* ===== Blog Grid ===== */}
       {!loading && !error && (
-        <>
-          {blogData.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 my-8 p-8">
-              {blogData.map((item: any) => (
-                <Link
-                  href={`/blog/${item.seoInfo?.slug || item._id}`}
-                  key={item._id}
-                >
-                  <BlogCard 
-                    blog={item}
-                    excerpt={getExcerpt(item.description || item.content || "")}
-                  />
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-20">
-              <p className="text-gray-600 text-lg">No blogs available</p>
-            </div>
-          )}
-        </>
+        <section className="pb-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            {blogData.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                {blogData.map((item: any) => (
+                  <article key={item._id}>
+                    <Link href={`/blog/${item.seoInfo?.slug || item._id}`}>
+                      <BlogCard
+                        blog={item}
+                        excerpt={getExcerpt(
+                          item.description || item.content || ""
+                        )}
+                      />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-20">
+                <p className="text-gray-600 text-lg">
+                  No blog articles available at the moment.
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
       )}
     </div>
   );

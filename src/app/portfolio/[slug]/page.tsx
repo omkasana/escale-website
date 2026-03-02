@@ -4,6 +4,7 @@ import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { PORTFOLIO } from "@/utils/constant/route";
 import Banner from "@/components/UIComponent/Banner";
 import { portfolioSlides } from "@/utils/dummy/banner/PortfolioSlider";
+import Link from "next/link";
 
 // Type definitions
 interface ProjectOverview {
@@ -235,12 +236,12 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
               <p className="text-gray-600 text-lg">
                 Detailed information for this project is coming soon.
               </p>
-              <a
+              <Link
                 href="/portfolio"
                 className="inline-block mt-6 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
               >
                 Back to Portfolio
-              </a>
+              </Link>
             </div>
           </div>
         )}

@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { JOBS } from "@/utils/constant/route";
 
+
 export default function CareersPage() {
 
   const [careerData, setCareerData] = useState<any[]>([]);
@@ -54,8 +55,9 @@ export default function CareersPage() {
       <CareerPageVideo data={careerPageVideoData} />
       <WorkAtEscale data={workAtEscaleData} />
       <LifeAtEscale data={lifeAtEscaleData} /> 
-      <EscaleGalleryCarousel data={escaleGalleryCarouselData} /> 
+      
       <BenefitsSection data={benefitsSectionData} />
+      <EscaleGalleryCarousel data={escaleGalleryCarouselData} /> 
       <CultureCarousel data={cultureCarouselData}/>
       <FounderMessage data={founderMessageData} />
       <ApplyNowCta data={applyNowCtaData} />

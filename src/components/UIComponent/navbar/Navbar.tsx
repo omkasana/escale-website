@@ -1,452 +1,366 @@
 "use client";
 
+import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { navItems } from "@/utils/config/navigation";
-import { ChevronDown, MenuIcon, X } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  MenuIcon,
+  X
+} from "lucide-react";
+
 import ServicesMenu from "@/components/UIComponent/Navbardropdown/Servicesmenu";
-import IndustriesMenu from "../Navbardropdown/Industriesmenu";
+import IndustriesMenu from "@/components/UIComponent/Navbardropdown/Industriesmenu";
 import WhoWeAreMenu from "@/components/UIComponent/Navbardropdown/WhoWeAremenu";
 
-// Import the actual data sources
-import { serviceData } from "@/utils/dummy/navbar/ServiceMenu";
-import { industriesList } from "@/utils/dummy/navbar/DropdownIndustries";
-import { whoWeAreData as whoWeAreConfig } from "@/utils/dummy/navbar/DropdownWhoWeAre";
+import { whoWeAreData } from "@/utils/dummy/navbar/DropdownWhoWeAre";
 import { getRequest } from "@/utils/ApiFunction/ApiGenericFunction";
 import { NAVBAR } from "@/utils/constant/route";
 
 interface NavBarData {
   services?: any;
-  [key: string]: any;
+  industries?: any;
 }
 
-const Navbar = () => {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [navBarData, setNavbarData] = useState<NavBarData | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
-  const [mobileOpenDropdown, setMobileOpenDropdown] = useState<string | null>(
-    null
-  );
-  const [mobileServicesSubCategory, setMobileServicesSubCategory] = useState<
-    string | null
-  >(null);
 
-  // Handle scroll effect
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [mobileView, setMobileView] = useState<
+    "main" | "services" | "industries" | "who"
+  >("main");
+
+  const [openCategory, setOpenCategory] = useState<string | null>(null);
+  const [openSub, setOpenSub] = useState<string | null>(null);
+
+  /* ================= SCROLL ================= */
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 50);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 30);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent background scrolling when any menu is open
+  /* ================= BODY LOCK ================= */
   useEffect(() => {
-    if (hoveredItem || isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = isMobileOpen ? "hidden" : "auto";
+  }, [isMobileOpen]);
 
-    // Cleanup on unmount
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [hoveredItem, isMobileMenuOpen]);
-
-  // Handle mobile menu toggle
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-    setMobileOpenDropdown(null);
-
-    setMobileServicesSubCategory(null);
-  };
-
-  // Toggle mobile dropdown
-  const toggleMobileDropdown = (itemLabel: string) => {
-    if (mobileOpenDropdown === itemLabel) {
-      setMobileOpenDropdown(null);
-      setMobileServicesSubCategory(null);
-    } else {
-      setMobileOpenDropdown(itemLabel);
-      setMobileServicesSubCategory(null);
-    }
-  };
-
-  // Toggle mobile services subcategory
-  const toggleMobileServicesSubCategory = (subCategoryName: string) => {
-    if (mobileServicesSubCategory === subCategoryName) {
-      setMobileServicesSubCategory(null);
-    } else {
-      setMobileServicesSubCategory(subCategoryName);
-    }
-  };
-
-  // Desktop hover handling
-  const handleNavItemMouseEnter = (itemLabel: string) => {
-    const item = navItems.find((item) => item.label === itemLabel);
-    if (item?.hasDropdown) {
-      setHoveredItem(itemLabel);
-    }
-  };
-
-  const handleDropdownClose = () => {
-    setHoveredItem(null);
-  };
-
-  // Close mobile menu when clicking on a link
-  const handleMobileLinkClick = () => {
-    setIsMobileMenuOpen(false);
-    setMobileOpenDropdown(null);
-    setMobileServicesSubCategory(null);
-  };
-
-
+  /* ================= FETCH ================= */
   useEffect(() => {
     const fetchNavbar = async () => {
       try {
         const res = await getRequest(NAVBAR.GET);
         setNavbarData(res.data);
-      } catch (err) {
-
-      } finally {
-        // setLoading(false);
-      }
+      } catch {}
     };
     fetchNavbar();
-
   }, []);
 
-
+  const closeAll = () => {
+    setIsMobileOpen(false);
+    setMobileView("main");
+    setHoveredItem(null);
+    setOpenCategory(null);
+    setOpenSub(null);
+  };
 
   return (
     <>
+      {/* ================= NAVBAR ================= */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${isScrolled
-            ? "bg-[rgba(15,23,42,0.95)] backdrop-blur-md"
-            : "bg-[rgba(15,23,42,0.1)] backdrop-blur"
-          }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          isScrolled
+            ? "bg-[#001f4d]/90 backdrop-blur-xl border-b border-white/10 shadow-lg"
+            : "bg-transparent"
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Left Side: Logo + Navigation */}
-            <div className="flex items-center">
-              {/* Logo */}
-              <div className="flex-shrink-0">
-                <Link href="/" className="flex items-center">
-                  <span className="text-white font-bold text-xl">
-                    <Image
-                      src="/images/escale-logo.webp"
-                      width={100}
-                      height={40}
-                      alt="escale-logo"
-                      className="invert brightness-0"
-                    />
-                  </span>
-                </Link>
-              </div>
 
-              {/* Desktop Navigation */}
-              <div className="hidden lg:block">
-                <div className="ml-10 flex items-baseline space-x-8">
-                  {navItems.map((item) => (
-                    <div
-                      key={item.label}
-                      className="relative"
-                      onMouseEnter={() => handleNavItemMouseEnter(item.label)}
-                      onMouseLeave={() => { }}
+            {/* LOGO */}
+            <Link href="/" onClick={closeAll} className="flex items-center">
+              <Image
+                src="/images/escale-logo.webp"
+                width={150}
+                height={50}
+                alt="logo"
+                className="brightness-0 invert"
+              />
+            </Link>
+
+            {/* DESKTOP CENTER MENU */}
+            <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 space-x-10">
+              {navItems.map(item => (
+                <div
+                  key={item.label}
+                  onMouseEnter={() =>
+                    item.hasDropdown && setHoveredItem(item.label)
+                  }
+                  className="relative"
+                >
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      className="text-white/80 hover:text-accent transition text-sm font-medium whitespace-nowrap"
                     >
-                      {item.href ? (
-                        <Link
-                          href={item.href}
-                          className="text-white hover:text-gray-300 px-3 py-2 text-sm font-medium transition-colors duration-200"
-                        >
-                          {item.label}
-                        </Link>
-                      ) : (
-                        <button
-                          className={`flex items-center text-white hover:text-gray-300 px-3 py-2 text-sm font-medium transition-colors duration-200 ${hoveredItem === item.label ? "text-white" : ""
-                            }`}
-                        >
-                          {item.label}
-                          {item.hasDropdown && (
-                            <ChevronDown
-                              className={`ml-1 h-4 w-4 transition-transform duration-200 ${hoveredItem === item.label ? "rotate-180" : ""
-                                }`}
-                            />
-                          )}
-                        </button>
-                      )}
-
-                      {/* Active indicator bar */}
-                      {hoveredItem === item.label && (
-                        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-white opacity-100 transition-all duration-300"></div>
-                      )}
-                    </div>
-                  ))}
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <button className="flex items-center text-white/80 hover:text-accent text-sm font-medium whitespace-nowrap">
+                      {item.label}
+                      <ChevronDown className="ml-1 h-4 w-4" />
+                    </button>
+                  )}
                 </div>
-              </div>
+              ))}
             </div>
 
-            {/* Right Side: Contact Button */}
+            {/* CONTACT (DESKTOP) */}
             <div className="hidden lg:block">
               <Link href="/contact">
-                <button className="px-6 py-2 rounded-md text-sm font-medium text-white border bg-[#dc2626] border-[#dc2626] transition-all duration-300 ease-in-out hover:bg-transparent hover:text-[#dc2626]">
+                <button className="px-6 py-2 rounded-lg bg-accent text-black font-semibold shadow-lg hover:bg-accent-600 transition">
                   Contact
                 </button>
               </Link>
             </div>
 
-            {/* Mobile menu button */}
-            <div className="lg:hidden">
-              <button
-                onClick={toggleMobileMenu}
-                className="text-white hover:text-gray-300 p-2"
-              >
-                {isMobileMenuOpen ? (
-                  <X className="h-6 w-6" />
-                ) : (
-                  <MenuIcon className="h-6 w-6" />
-                )}
-              </button>
-            </div>
+            {/* MOBILE ICON RIGHT */}
+            <button
+              className="lg:hidden text-white ml-auto"
+              onClick={() => setIsMobileOpen(true)}
+            >
+              <MenuIcon size={26} />
+            </button>
           </div>
         </div>
       </nav>
 
-      {/* Mobile Full Screen Menu */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          {/* Background Overlay */}
-          <div className="fixed inset-0 bg-white" />
+      {/* ================= MOBILE DRAWER ================= */}
+      <AnimatePresence>
+        {isMobileOpen && (
+          <>
+            <motion.div
+              className="fixed inset-0 bg-black/50 backdrop-blur-md z-40"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeAll}
+            />
 
-          {/* Menu Content */}
-          <div className="relative flex flex-col h-full bg-white">
-            {/* Header with logo and close button - Red Background */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#dc2626]">
-              <Link href="/" onClick={handleMobileLinkClick}>
-                <Image
-                  src="/images/escale-logo.webp"
-                  width={80}
-                  height={32}
-                  alt="escale-logo"
-                  className="invert brightness-0"
-                />
-              </Link>
-              <button
-                onClick={toggleMobileMenu}
-                className="text-white hover:text-gray-200 p-1"
-              >
-                <X className="h-6 w-6" />
-              </button>
-            </div>
+            <motion.div
+              className="fixed inset-y-0 left-0 w-[88%] max-w-sm bg-white z-50 shadow-2xl flex flex-col"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 280, damping: 28 }}
+            >
+              {/* HEADER */}
+              <div className="flex items-center px-6 py-5 border-b border-gray-200">
+                {mobileView !== "main" && (
+                  <button
+                    onClick={() => setMobileView("main")}
+                    className="mr-3"
+                  >
+                    <ChevronLeft />
+                  </button>
+                )}
+                <span className="font-semibold text-lg">
+                  {mobileView === "main"
+                    ? "Menu"
+                    : mobileView === "services"
+                    ? "Services"
+                    : mobileView === "industries"
+                    ? "Industries"
+                    : "Who We Are"}
+                </span>
+                <button className="ml-auto" onClick={closeAll}>
+                  <X />
+                </button>
+              </div>
 
-            {/* Navigation Items */}
-            <div className="flex-1 overflow-y-auto bg-white">
-              <div className="py-2">
-                {navItems.map((item) => (
-                  <div key={item.label}>
-                    {item.href ? (
+              {/* CONTENT */}
+              <div className="flex-1 overflow-y-auto py-4">
+
+                {/* MAIN */}
+                {mobileView === "main" &&
+                  navItems.map(item =>
+                    item.href ? (
                       <Link
+                        key={item.label}
                         href={item.href}
-                        className="block text-gray-600 hover:text-gray-900 px-4 py-3 text-base font-medium border-b border-gray-100"
-                        onClick={handleMobileLinkClick}
+                        onClick={closeAll}
+                        className="block px-6 py-4 text-gray-800 font-medium hover:bg-gray-50 transition"
                       >
                         {item.label}
                       </Link>
                     ) : (
-                      <div>
-                        <button
-                          onClick={() => toggleMobileDropdown(item.label)}
-                          className={`flex items-center justify-between w-full px-4 py-3 text-base font-medium text-left border-b border-gray-100 transition-colors duration-200 ${mobileOpenDropdown === item.label
-                              ? "bg-[#dc2626] text-white"
-                              : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-                            }`}
-                        >
-                          {item.label}
-                          {item.hasDropdown && (
-                            <ChevronDown
-                              className={`h-5 w-5 transition-transform duration-200 ${mobileOpenDropdown === item.label
-                                  ? "rotate-180 text-white"
-                                  : "text-gray-400"
-                                }`}
-                            />
-                          )}
-                        </button>
+                      <button
+                        key={item.label}
+                        onClick={() =>
+                          setMobileView(
+                            item.label === "Services"
+                              ? "services"
+                              : item.label === "Industries"
+                              ? "industries"
+                              : "who"
+                          )
+                        }
+                        className="w-full text-left px-6 py-4 font-medium hover:bg-gray-50 transition"
+                      >
+                        {item.label}
+                      </button>
+                    )
+                  )}
 
-                        {/* Mobile Dropdown Content */}
-                        {mobileOpenDropdown === item.label && (
-                          <div className="bg-gray-50">
-                            {/* Services Special Handling */}
-                            {item.label === "Services" ? (
-                              <div>
-                                {serviceData.map((category) => (
-                                  <div key={category.id}>
-                                    <button
-                                      onClick={() =>
-                                        toggleMobileServicesSubCategory(
-                                          category.name
-                                        )
-                                      }
-                                      className="flex items-center justify-between w-full px-6 py-3 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 border-b border-gray-200"
+                {/* SERVICES ACCORDION */}
+                {mobileView === "services" &&
+                  navBarData?.services?.map((cat: any) => (
+                    <div key={cat._id} className="border-b border-gray-100">
+
+                      <button
+                        onClick={() =>
+                          setOpenCategory(
+                            openCategory === cat._id ? null : cat._id
+                          )
+                        }
+                        className="w-full flex justify-between items-center px-6 py-4 font-semibold text-primary-700"
+                      >
+                        {cat.title}
+                        <ChevronDown
+                          className={`transition-transform ${
+                            openCategory === cat._id
+                              ? "rotate-180"
+                              : ""
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence>
+                        {openCategory === cat._id && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                          >
+                            {cat.children?.map((sub: any) => (
+                              <div key={sub._id}>
+
+                                <button
+                                  onClick={() =>
+                                    setOpenSub(
+                                      openSub === sub._id
+                                        ? null
+                                        : sub._id
+                                    )
+                                  }
+                                  className="w-full flex justify-between items-center pl-10 pr-6 py-3 text-gray-700 font-medium"
+                                >
+                                  {sub.title}
+                                  <ChevronDown
+                                    className={`transition-transform ${
+                                      openSub === sub._id
+                                        ? "rotate-180"
+                                        : ""
+                                    }`}
+                                  />
+                                </button>
+
+                                <AnimatePresence>
+                                  {openSub === sub._id && (
+                                    <motion.div
+                                      initial={{ height: 0, opacity: 0 }}
+                                      animate={{
+                                        height: "auto",
+                                        opacity: 1
+                                      }}
+                                      exit={{ height: 0, opacity: 0 }}
                                     >
-                                      <span className="flex items-center">
-                                        <span className="mr-2">
-                                          {category.icon}
-                                        </span>
-                                        {category.name}
-                                      </span>
-                                      <ChevronDown
-                                        className={`h-4 w-4 transition-transform duration-200 ${mobileServicesSubCategory ===
-                                            category.name
-                                            ? "rotate-180"
-                                            : ""
-                                          }`}
-                                      />
-                                    </button>
-
-                                    {/* Services Sub-subcategories */}
-                                    {mobileServicesSubCategory ===
-                                      category.name && (
-                                        <div className="bg-gray-100">
-                                          {category.subCategories.map(
-                                            (subCategory) => (
-                                              <div
-                                                key={subCategory.name}
-                                                className="border-b border-gray-200 last:border-b-0"
-                                              >
-                                                <div className="px-8 py-2 text-xs font-medium text-gray-500 uppercase tracking-wide bg-gray-200">
-                                                  {subCategory.name}
-                                                </div>
-                                                {subCategory.microCategories?.map(
-                                                  (microCategory) => (
-                                                    <Link
-                                                      key={microCategory.name}
-                                                      href={microCategory.link}
-                                                      className="block px-10 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-colors duration-200"
-                                                      onClick={
-                                                        handleMobileLinkClick
-                                                      }
-                                                    >
-                                                      {microCategory.name}
-                                                    </Link>
-                                                  )
-                                                )}
-                                              </div>
-                                            )
-                                          )}
-                                        </div>
+                                      {sub.children?.map(
+                                        (micro: any) => (
+                                          <Link
+                                            key={micro._id}
+                                            href={`/service/${micro.slug}`}
+                                            onClick={closeAll}
+                                            className="block pl-16 pr-6 py-2 text-sm text-gray-600 hover:text-primary-600"
+                                          >
+                                            {micro.title}
+                                          </Link>
+                                        )
                                       )}
-                                  </div>
-                                ))}
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+
                               </div>
-                            ) : item.label === "Industries" ? (
-                              <div>
-                                {industriesList.map((industry) => (
-                                  <Link
-                                    key={industry.title}
-                                    href={industry.link || "#"}
-                                    className="block px-6 py-3 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 border-b border-gray-200 transition-colors duration-200"
-                                    onClick={handleMobileLinkClick}
-                                  >
-                                    <div className="font-medium">
-                                      {industry.title}
-                                    </div>
-                                    <div className="text-xs text-gray-500 mt-1">
-                                      {industry.description}
-                                    </div>
-                                  </Link>
-                                ))}
-                              </div>
-                            ) : item.label === "Who We Are" ? (
-                              <div>
-                                {whoWeAreConfig.map((whoItem) => (
-                                  <Link
-                                    key={whoItem.title}
-                                    href={whoItem.link || "#"}
-                                    className="block px-6 py-3 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 border-b border-gray-200 transition-colors duration-200"
-                                    onClick={handleMobileLinkClick}
-                                  >
-                                    <div className="font-medium">
-                                      {whoItem.title}
-                                    </div>
-                                    <div className="text-xs text-gray-500 mt-1">
-                                      {whoItem.description}
-                                    </div>
-                                  </Link>
-                                ))}
-                              </div>
-                            ) : null}
-                          </div>
+                            ))}
+                          </motion.div>
                         )}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                      </AnimatePresence>
+
+                    </div>
+                  ))}
+
+                {/* INDUSTRIES */}
+                {mobileView === "industries" &&
+                  navBarData?.industries?.map((item: any) => (
+                    <Link
+                      key={item.name}
+                      href={`/industries/${item.seoInfo?.slug}`}
+                      onClick={closeAll}
+                      className="block px-6 py-4 hover:bg-gray-50"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+
+                {/* WHO */}
+                {mobileView === "who" &&
+                  whoWeAreData.map(item => (
+                    <Link
+                      key={item.title}
+                      href={item.link ?? "#"}
+                      onClick={closeAll}
+                      className="block px-6 py-4 hover:bg-gray-50"
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
               </div>
-            </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
-            {/* Mobile Contact Button */}
-            <div className="p-4 bg-white border-t border-gray-100">
-              <Link href="/contact" onClick={handleMobileLinkClick}>
-                <button className="w-full px-6 py-3 rounded-md text-base font-medium text-[#dc2626] border border-[#dc2626] transition-all duration-300 ease-in-out hover:bg-[#dc2626] hover:text-white">
-                  Contact
-                  <span className="ml-2">→</span>
-                </button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Desktop Dropdown Menus */}
+      {/* DESKTOP DROPDOWNS */}
       {hoveredItem === "Services" && (
-        <div
-          onMouseEnter={() => setHoveredItem("Services")}
-          onMouseLeave={handleDropdownClose}
-        >
-          <ServicesMenu
-            data={navBarData?.services}
-            activeMenu={hoveredItem}
-            onClose={handleDropdownClose}
-          />
-        </div>
+        <ServicesMenu
+          data={navBarData?.services}
+          activeMenu="Services"
+          onClose={() => setHoveredItem(null)}
+        />
       )}
 
       {hoveredItem === "Industries" && (
-        <div
-          onMouseEnter={() => setHoveredItem("Industries")}
-          onMouseLeave={handleDropdownClose}
-        >
-          <IndustriesMenu
-            activeMenu={hoveredItem}
-            onClose={handleDropdownClose}
-          />
-        </div>
+        <IndustriesMenu
+          data={navBarData?.industries}
+          activeMenu="Industries"
+          onClose={() => setHoveredItem(null)}
+        />
       )}
 
       {hoveredItem === "Who We Are" && (
-        <div
-          onMouseEnter={() => setHoveredItem("Who We Are")}
-          onMouseLeave={handleDropdownClose}
-        >
-          <WhoWeAreMenu
-            activeMenu={hoveredItem}
-            onClose={handleDropdownClose}
-          />
-        </div>
-      )}
-
-      {/* Desktop Glass Filter Overlay */}
-      {hoveredItem && (
-        <div className="fixed left-0 top-0 w-full h-screen opacity-100 visible z-30 bg-[rgba(27,30,85,0.5)] backdrop-blur-[10px] backdrop-saturate-[180%] transition-all duration-300 hidden lg:block" />
+        <WhoWeAreMenu
+          activeMenu="Who We Are"
+          onClose={() => setHoveredItem(null)}
+        />
       )}
     </>
   );
-};
-
-export default Navbar;
+}

@@ -125,7 +125,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               </h2>
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
-                dangerouslySetInnerHTML={{ __html: decodeHtml(data?.aboutJob!) }}
+                dangerouslySetInnerHTML={{ __html: decodeHtml(data!.aboutJob!) }}
               />
             </section>
           )}
@@ -139,7 +139,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data?.aboutRole!),
+                  __html: decodeHtml(data!.aboutRole!),
                 }}
               />
             </section>
@@ -154,7 +154,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data?.jobResponsibilities!),
+                  __html: decodeHtml(data!.jobResponsibilities!),
                 }}
               />
             </section>
@@ -169,7 +169,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data?.qualification!),
+                  __html: decodeHtml(data!.qualification!),
                 }}
               />
             </section>
@@ -183,7 +183,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               </h2>
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
-                dangerouslySetInnerHTML={{ __html: decodeHtml(data?.skills!) }}
+                dangerouslySetInnerHTML={{ __html: decodeHtml(data!.skills!) }}
               />
             </section>
           )}
@@ -197,7 +197,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data?.whyJoinUs!),
+                  __html: decodeHtml(data!.whyJoinUs!),
                 }}
               />
             </section>
@@ -212,7 +212,7 @@ export default function JobDetailPage({ data }: JobDetailPageProps) {
               <div
                 className="text-gray-700 leading-relaxed text-base md:text-lg"
                 dangerouslySetInnerHTML={{
-                  __html: decodeHtml(data?.compensation!),
+                  __html: decodeHtml(data!.compensation!),
                 }}
               />
             </section>

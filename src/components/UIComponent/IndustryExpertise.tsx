@@ -3,190 +3,158 @@
 import Link from "next/link";
 import Image from "next/image";
 import { industryExpertiseData } from "@/utils/dummy/industryExpertiseData";
+import { Building2, HeartPulse, ShoppingCart, GraduationCap, Film, Wifi, Factory, Landmark, Truck, Plane, Rocket, Home, Briefcase } from "lucide-react";
+
+const industryGradients: Record<string, string> = {
+  healthcare: "from-emerald-600 via-emerald-500 to-teal-500",
+  ecommerce: "from-pink-600 via-rose-500 to-orange-400",
+  enterprise: "from-indigo-600 via-indigo-500 to-blue-500",
+  education: "from-sky-600 via-blue-500 to-indigo-500",
+  media: "from-purple-600 via-fuchsia-500 to-pink-500",
+  telecom: "from-cyan-600 via-teal-500 to-blue-500",
+  manufacturing: "from-amber-600 via-orange-500 to-yellow-500",
+  fintech: "from-green-600 via-emerald-500 to-lime-500",
+  government: "from-slate-700 via-gray-600 to-zinc-600",
+  logistics: "from-yellow-600 via-amber-500 to-orange-500",
+  travel: "from-blue-600 via-sky-500 to-cyan-500",
+  saas: "from-violet-600 via-indigo-500 to-purple-500",
+  realestate: "from-stone-600 via-neutral-500 to-gray-500",
+};
+
+const industryIcons: Record<string, any> = {
+  healthcare: HeartPulse,
+  ecommerce: ShoppingCart,
+  enterprise: Briefcase,
+  education: GraduationCap,
+  media: Film,
+  telecom: Wifi,
+  manufacturing: Factory,
+  fintech: Landmark,
+  government: Building2,
+  logistics: Truck,
+  travel: Plane,
+  saas: Rocket,
+  realestate: Home,
+};
 
 const IndustryExpertise = () => {
   const { sectionTitle, industries } = industryExpertiseData;
 
   return (
-    <section className="py-12 md:py-16 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center mb-8 md:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+    <section className="py-24 bg-white relative overflow-hidden">
+
+      {/* Premium subtle background blur */}
+      <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary-100 rounded-full blur-3xl opacity-30" />
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-30" />
+
+      <div className="relative px-6 lg:px-12 mx-auto">
+
+        {/* ================= HEADER ================= */}
+        <div className="text-center mb-20">
+          <h2 className="text-3xl md:text-5xl font-semibold text-primary-800 leading-tight">
             {sectionTitle}
           </h2>
+          <div className="mt-6 flex justify-center">
+            <div className="h-[3px] w-24 bg-gradient-to-r from-primary-600 to-accent rounded-full" />
+          </div>
         </div>
 
-        {/* Industry Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {industries.map((industry) => (
-            <Link
-              key={industry.id}
-              href={industry.link}
-              className="group block"
-            >
-              {/* Mobile: Single Column Content Cards */}
-              <div className="md:hidden">
-                <div className="bg-white rounded-xl p-4 border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-md transition-all duration-300 group-hover:bg-gray-50">
-                  
-                  {/* Title */}
-                  <h3 className="text-lg font-semibold text-slate-900 mb-3 group-hover:text-red-600 transition-colors duration-300">
-                    {industry.title}
-                  </h3>
-                  
-                  {/* Services List */}
-                  <div className="mb-4">
-                    <ul className="space-y-2">
+        {/* ================= GRID ================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+          {industries.map((industry) => {
+            const Icon = industryIcons[industry.id] || Building2;
+            const gradient = industryGradients[industry.id];
+
+            return (
+              <Link
+                key={industry.id}
+                href={industry.link}
+                className="group block"
+              >
+                <div className="relative rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500">
+
+                  {/* IMAGE / FALLBACK */}
+                  <div className="relative h-80 overflow-hidden">
+
+                    {industry.image ? (
+                      <Image
+                        src={industry.image}
+                        alt={industry.title}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                        sizes="(max-width:1024px) 50vw, 25vw"
+                      />
+                    ) : (
+                      <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
+                    )}
+
+                    {/* Premium Gradient Overlay */}
+                    <div className={`absolute inset-0 bg-gradient-to-t ${gradient} opacity-80`} />
+
+                    {/* Glass effect */}
+                    <div className="absolute inset-0 backdrop-blur-[2px] bg-black/10" />
+
+                    {/* Large Faded Icon (Background) */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-10">
+                      <Icon size={140} className="text-white" />
+                    </div>
+
+                  </div>
+
+                  {/* CONTENT */}
+                  <div className="absolute inset-0 p-8 flex flex-col justify-end text-white">
+
+                    {/* Small Icon Badge */}
+                    <div className="mb-4">
+                      <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/20 backdrop-blur-md border border-white/30">
+                        <Icon size={22} />
+                      </div>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-xl font-semibold mb-4">
+                      {industry.title}
+                    </h3>
+
+                    {/* Services */}
+                    <ul className="space-y-2 mb-6">
                       {industry.services.slice(0, 3).map((service, index) => (
-                        <li key={index} className="flex items-start text-slate-600 text-sm">
-                          <span className="inline-block w-1.5 h-1.5 bg-red-600 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                          <span className="leading-relaxed">{service}</span>
-                        </li>
-                      ))}
-                      {industry.services.length > 3 && (
-                        <li className="text-xs text-slate-500 pl-5">
-                          +{industry.services.length - 3} more services
-                        </li>
-                      )}
-                    </ul>
-                  </div>
-                  
-                  {/* Explore More Button */}
-                  <div className="flex items-center text-red-600 font-medium text-sm group-hover:text-red-700 transition-colors duration-300">
-                    Explore More
-                    <svg
-                      className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              {/* Tablet: 2-Column Content Cards (No Images) */}
-              <div className="hidden md:block lg:hidden">
-                <div className="bg-gradient-to-br from-white to-gray-50 rounded-xl p-5 md:p-6 border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-lg transition-all duration-300 group-hover:shadow-xl group-hover:scale-[1.02]">
-                  
-                  {/* Title */}
-                  <h3 className="text-xl md:text-2xl font-semibold text-slate-900 mb-4 group-hover:text-red-600 transition-colors duration-300">
-                    {industry.title}
-                  </h3>
-                  
-                  {/* Services List */}
-                  <div className="mb-5">
-                    <ul className="space-y-2.5">
-                      {industry.services.map((service, index) => (
-                        <li key={index} className="flex items-start text-slate-600 text-sm md:text-base">
-                          <span className="inline-block w-1.5 h-1.5 bg-red-600 rounded-full mt-2.5 mr-3 flex-shrink-0"></span>
-                          <span className="leading-relaxed">{service}</span>
+                        <li
+                          key={index}
+                          className="flex items-start text-sm text-white/90"
+                        >
+                          <span className="inline-block w-1.5 h-1.5 bg-white rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                          <span>{service}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
-                  
-                  {/* Explore More Button - Enhanced for Tablet */}
-                  <div className="inline-flex items-center text-red-600 font-semibold text-base bg-red-50 hover:bg-red-100 px-4 py-2.5 rounded-lg transition-all duration-300 group-hover:bg-red-600 group-hover:text-white group-hover:shadow-md">
-                    Explore More
-                    <svg
-                      className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
 
-              {/* Desktop: Image Cards with Hover Effects */}
-              <div className="hidden lg:block">
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500">
-                  
-                  {/* Background Image with Zoom Effect */}
-                  <div className="absolute inset-0 overflow-hidden">
-                    <Image
-                      src={industry.image}
-                      alt={industry.title}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-115"
-                      sizes="25vw"
-                    />
-                  </div>
-                  
-                  {/* Default View - Title Only */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-transparent group-hover:opacity-0 transition-all duration-500">
-                    <div className="absolute top-0 left-0 right-0 p-6">
-                      <h3 className="text-xl lg:text-2xl font-light text-white transform transition-all duration-500 group-hover:translate-y-2 group-hover:opacity-0">
-                        {industry.title}
-                      </h3>
+                    {/* CTA */}
+                    <div className="inline-flex items-center font-medium text-sm group-hover:translate-x-1 transition-all duration-300">
+                      Explore More
+                      <svg
+                        className="ml-2 w-4 h-4"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
                     </div>
+
                   </div>
-                  
-                  {/* Hover Content - Appears with Staggered Animation */}
-                  <div className="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                    <div className="p-6 h-full flex flex-col">
-                      
-                      {/* Title on Hover */}
-                      <h3 className="text-xl lg:text-2xl font-light text-white mb-6 transform translate-y-[-20px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-200">
-                        {industry.title}
-                      </h3>
-                      
-                      {/* Services List */}
-                      <div className="flex-1">
-                        <ul className="space-y-3 mb-8">
-                          {industry.services.map((service, index) => (
-                            <li 
-                              key={index} 
-                              className="flex items-start text-white text-sm lg:text-base transform translate-x-[-30px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-600"
-                              style={{ 
-                                transitionDelay: `${400 + (index * 100)}ms` 
-                              }}
-                            >
-                              <span className="inline-block w-1.5 h-1.5 bg-white rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                              <span className="font-light leading-relaxed">{service}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      
-                      {/* Explore More Button */}
-                      <div className="mt-auto transform translate-y-[20px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-600 delay-700">
-                        <div className="inline-flex items-center text-white font-medium text-base bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-300 group/btn">
-                          Explore More
-                          <svg
-                            className="ml-3 w-4 h-4 transition-all duration-300 group-hover/btn:translate-x-2 group-hover/btn:scale-110"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                             // fillRule="evenoRule"
-                              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Shine Effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none"></div>
+
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
+
         </div>
+
       </div>
     </section>
   );

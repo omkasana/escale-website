@@ -1,10 +1,10 @@
 // src/components/contact/ContactMap.tsx
-import { ContactMapProps } from "@/types/contact-us/contact";
 
+import { ContactMapProps } from "@/types/contact-us/contact";
 
 const ContactMap: React.FC<ContactMapProps> = ({ embedUrl }) => {
   return (
-    <div className="w-full h-64 sm:h-80 md:h-96 lg:h-[500px] rounded-lg sm:rounded-xl overflow-hidden shadow-md">
+    <div className="group w-full h-72 sm:h-96 lg:h-[500px] rounded-3xl overflow-hidden border border-gray-200 shadow-lg hover:shadow-2xl transition-all duration-500">
       <iframe
         src={embedUrl}
         width="100%"
@@ -14,6 +14,7 @@ const ContactMap: React.FC<ContactMapProps> = ({ embedUrl }) => {
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         title="Escale Solutions Office Location"
+        className="group-hover:scale-105 transition duration-700"
       />
     </div>
   );

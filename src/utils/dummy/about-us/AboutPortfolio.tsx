@@ -1,16 +1,40 @@
-export const WebsiteData = [
-      { id: 1, title: "Carrier While", description: "Domain Migration", img: "/design/Carrier-wheels-1.png" },
-      { id: 2, title: "InTow", description: "Custom Web App", img: "/design/Hindustan-1.png" },
-      { id: 3, title: "Hindustan Zinc", description: "Corporate Website", img: "/design/Intwo-2.png" },
-      { id: 4, title: "Hindustan Zinc", description: "Corporate Website", img: "/design/Carrier-wheels-1.png" },
-]
-export const MobileData = [
-      { id: 1, title: "Food Delivery App", description: "iOS + Android", img: "/mobileApp/bestsecret-1.webp" },
-      { id: 2, title: "Fitness Tracker", description: "Cross-platform app", img: "/mobileApp/freeup-1.webp" },
-      { id: 3, title: "Food Delivery App", description: "Cross-platform app", img: "/mobileApp/Lambus-Travel-Planner-3.webp" },
-      { id: 4, title: "Fitness Tracker", description: "Cross-platform app", img: "/mobileApp/freeup-1.webp" },
-]
+export const AboutPortfolioData = {
+  website: [
+    {
+      id: 1,
+      title: "Enterprise SaaS Platform",
+      category: "Enterprise",
+    },
+    {
+      id: 2,
+      title: "Logistics Automation System",
+      category: "Logistics",
+    },
+    {
+      id: 3,
+      title: "Healthcare Management Portal",
+      category: "Healthcare",
+    },
+  ],
 
+  mobile: [
+    {
+      id: 1,
+      title: "FinTech Mobile Wallet",
+      category: "FinTech",
+    },
+    {
+      id: 2,
+      title: "On-Demand Delivery App",
+      category: "Logistics",
+    },
+    {
+      id: 3,
+      title: "Fitness Tracking Application",
+      category: "HealthTech",
+    },
+  ],
+};
 export const AboutBlogData = [
   {
     id: 1,
