@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "totalPages": 1,
+    "brokenPages": 0,
+    "brokenLinks": 0,
+    "brokenImages": 0,
+    "buttonIssues": 0,
+    "seoIssues": 0,
+    "ogIssues": 0
+  },
+  "performance": [
+    {
+      "url": "http://localhost:3000",
+      "responseTime": 254.19999998807907,
+      "loadTime": 1001
+    }
+  ],
+  "visited": [
+    "http://localhost:3000"
+  ],
+  "brokenPages": [],
+  "brokenLinks": [],
+  "brokenImages": [],
+  "buttonIssues": [],
+  "seoIssues": [],
+  "ogIssues": []
+}
